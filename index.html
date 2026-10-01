@@ -576,6 +576,9 @@ body.lsmode .app{display:none}
 .ls.pt .fan{flex-wrap:wrap;justify-content:center;row-gap:6px;padding:8px 2px 2px 10px}
 .ls.pt .fan .card{width:48px;height:64px}
 .ls.pt>.news{grid-area:map;align-self:start;justify-self:center;margin-top:6px;z-index:3}
+
+/* dokunmatik cihazlar: iki parmakla yakınlaştırma olduğu için − / + butonları gizli */
+@media (pointer:coarse){#zoomIn,#zoomOut{display:none!important}}
 /* bilgisayar: telefonun yatay düzeni, ekran boyuna göre büyütülmüş paneller */
 @media (orientation:landscape) and (min-height:541px){.ls{--ui:1.6}}
 @media (orientation:landscape) and (min-height:720px){.ls{--ui:1.9}}
