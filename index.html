@@ -533,7 +533,12 @@ body.lsmode .app{display:none}
 .ls #map{width:min(calc(100vw - 2 * var(--pad)),calc((100dvh - 2 * var(--pad)) * 1160 / 870));height:auto;aspect-ratio:1160/870;border-radius:2px;
   box-shadow:0 0 0 1.5px #4b3c2c,0 0 0 5px #efe3c5,0 0 0 6px #4b3c2c,0 0 0 7px #7d5f22,0 12px 28px #000c,0 2px 6px #0008}
 @media (orientation:landscape) and (max-height:540px){.ls{--pad:0px}.ls .mapwrap{display:block;padding:0}.ls #map{width:100vw;height:100vh;height:100dvh;aspect-ratio:auto;border-radius:0;box-shadow:none}}
-.lsx-tools #lsFs{grid-column:1/-1}
+.lsx-tools #lsFs{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:4px;height:auto;min-height:30px;padding:3px 4px;font-size:11.5px;font-weight:800;line-height:1.05;white-space:normal;
+  box-shadow:0 0 0 1px #7d5f22,0 0 0 3px #e6c77c66,0 3px 8px #0009;animation:fsglow 2.4s ease-in-out 3}
+.lsx-tools #lsFs .fsi{font-size:16px;line-height:1}
+.lsx-tools #lsFs.on{animation:none;background:linear-gradient(180deg,#f6ecd4,var(--paper2));border-color:var(--paperedge);box-shadow:0 1px 0 #fff8 inset,0 2px 0 #0003}
+@keyframes fsglow{50%{box-shadow:0 0 0 1px #7d5f22,0 0 0 5px #e6c77caa,0 3px 8px #0009}}
+@media (prefers-reduced-motion:reduce){.lsx-tools #lsFs{animation:none}}
 
 /* dikey tablet: üstte sıra panosu ve oyuncular, ortada tam genişlik harita, altta sabit kart şeridi */
 .ls.pt{--ui:2;--pad:10px;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;
@@ -579,6 +584,16 @@ body.lsmode .app{display:none}
 
 /* dokunmatik cihazlar: iki parmakla yakınlaştırma olduğu için − / + butonları gizli */
 @media (pointer:coarse){#zoomIn,#zoomOut{display:none!important}}
+
+.lsx-tools .sfxbtn{grid-column:1/-1;font-size:14px}
+[data-sfx-toggle][aria-pressed="false"]{opacity:.7}
+
+/* bilet seçimi: sağ üstte kapatma; başlangıç seçiminde haritaya bakıp geri dönme butonu */
+.dlg{position:relative}
+.dlg .dlgx{position:absolute;top:6px;right:8px;width:40px;height:40px;border:0;border-radius:50%;background:none;font-size:32px;line-height:1;color:var(--ink2);display:grid;place-items:center;padding:0}
+.dlg .dlgx:hover{background:#0000000f;color:var(--ink)}
+.dlg:has(.dlgx) h2{padding-right:40px}
+#tkReopen{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:19;padding:9px 18px;font-size:15px;box-shadow:0 0 0 1px #7d5f22,0 0 0 4px #e6c77c66,0 6px 16px #000a}
 /* bilgisayar: telefonun yatay düzeni, ekran boyuna göre büyütülmüş paneller */
 @media (orientation:landscape) and (min-height:541px){.ls{--ui:1.6}}
 @media (orientation:landscape) and (min-height:720px){.ls{--ui:1.9}}
@@ -616,7 +631,7 @@ body.lsmode .app{display:none}
       <div class="news" id="news" hidden></div>
     </div>
     <span class="final" id="finalchip" hidden></span>
-    <div class="tools"><span id="langSlot"></span><button class="btn" id="howBtn" data-i18n="how">Nasıl oynanır?</button><button class="btn" id="newBtn" data-i18n="btn_new">Yeni oyun</button></div>
+    <div class="tools"><span id="langSlot"></span><button class="btn" data-sfx-toggle aria-pressed="true">🔊</button><button class="btn" id="howBtn" data-i18n="how">Nasıl oynanır?</button><button class="btn" id="newBtn" data-i18n="btn_new">Yeni oyun</button></div>
   </header>
   <main class="layout">
     <section class="board">
@@ -654,7 +669,7 @@ body.lsmode .app{display:none}
   <div class="lsx-tl"><div class="lsx-flap panel"></div><div class="lsx-flapchips"></div><div class="lschips" id="lsChips"></div></div>
   <div class="lsx-me panel" id="lsMe"></div>
   <div class="lsx-hand"></div>
-  <div class="lsx-right"><div class="lsx-tools"><div class="lsx-zoom"></div><button class="btn lsmenu" id="lsMenu" data-i18n-aria="menu" aria-label="Menü">☰</button><button class="btn lsmenu" id="lsFs" aria-label="Tam ekran" title="Tam ekran" hidden>⛶</button></div><div class="lsx-market"></div></div>
+  <div class="lsx-right"><div class="lsx-tools"><div class="lsx-zoom"></div><button class="btn lsmenu" id="lsMenu" data-i18n-aria="menu" aria-label="Menü">☰</button><button class="btn primary lsmenu" id="lsFs" aria-label="Tam ekran" hidden><span class="fsi">⛶</span><span class="fst">Tam ekran</span></button><button class="btn lsmenu sfxbtn" data-sfx-toggle aria-pressed="true">🔊</button></div><div class="lsx-market"></div></div>
 </div>
 <div class="sheet" id="sheet" hidden><div class="sheetpanel" role="dialog" aria-modal="true"><div class="sheethead"><h2 id="sheetTitle" class="sr"></h2><div class="sheettabs" id="sheetTabs" role="tablist"><button role="tab" data-sheet="players" data-i18n="h_players">Tarife</button><button role="tab" data-sheet="tickets" data-i18n="tk_btn">Biletler</button><button role="tab" data-sheet="log" data-i18n="h_log">Telgraf</button><button role="tab" data-sheet="rules" data-i18n="rules_tab">Kurallar</button><button role="tab" data-sheet="settings" data-i18n="settings">Ayarlar</button></div><button class="sheetx" id="sheetClose" data-i18n-aria="close" aria-label="Kapat">×</button></div><div class="sheetbody" id="sheetBody"></div></div></div>
 <div class="rotate" id="rotate" hidden><div class="rotbox"><svg viewBox="0 0 80 80" width="84" height="84" aria-hidden="true"><rect x="22" y="10" width="36" height="60" rx="6" fill="none" stroke="#f0e4c8" stroke-width="3"/><path d="M14 58a30 30 0 0 1 0-36" fill="none" stroke="#e6c77c" stroke-width="3" stroke-linecap="round"/><path d="M8 26l6-5 3 7" fill="none" stroke="#e6c77c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h2 data-i18n="rot_h">Telefonu yan çevir</h2><p data-i18n="rot_p">Harita ve kartlar yatay ekranda birlikte görünür; kaydırmadan oynarsın.</p><button class="btn" id="rotateSkip" data-i18n="rot_btn">Dikey devam et</button></div></div>
@@ -894,6 +909,10 @@ function actDrawTickets(){
   if(p.isBot){botKeepTickets(S.cur,offer,1);endTurn();}
   else{S.pending={pi:S.cur,offer,min:1,kind:'turn',nonce:rid()};commit();}
   return true;
+}
+function cancelTickets(){
+  const pd=S.pending;if(!pd||pd.kind!=='turn')return;
+  S.tickets.push(...pd.offer);S.pending=null;commit();
 }
 function resolveTickets(keptIds){
   const pd=S.pending;if(!pd)return;
@@ -1216,6 +1235,7 @@ function setFlap(text){
   [...t].forEach((ch,i)=>{if(ch===' '){html+=`<span class="w">${w}</span>`;w='';return;}const ch2=old[i]!==ch;w+=`<span class="f${ch2?' flip':''}" style="--d:${(ch2?k++:0)*24}ms">${esc(ch)}</span>`;});
   html+=`<span class="w">${w}</span>`;
   const el=$('#flap');el.innerHTML=html;el.setAttribute('aria-label',text);
+  if(k&&typeof SFX!=='undefined')SFX.flap(k);
 }
 var TRACK=null;
 function drawTrack(){
@@ -1253,12 +1273,107 @@ function playDraws(evts){
 }
 
 
+/* ---------- ses efektleri: tümü Web Audio ile anında üretilir (dosya yok) ---------- */
+var SFX=(function(){
+  const off={on:()=>false,toggle(){},onRender(){},flap(){},ui(){},paper(){},blip(){},err(){},sync(){}};
+  if(typeof window==='undefined'||!(window.AudioContext||window.webkitAudioContext))return off;
+  let ctx=null,master=null,noiseBuf=null,enabled=LS.get('ar-sound')!=='0';
+  const ensure=()=>{
+    if(!enabled)return null;
+    if(!ctx){
+      try{ctx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return null;}
+      const comp=ctx.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=4;comp.connect(ctx.destination);
+      master=ctx.createGain();master.gain.value=.55;master.connect(comp);
+      noiseBuf=ctx.createBuffer(1,ctx.sampleRate*1.5,ctx.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+    }
+    if(ctx.state==='suspended')ctx.resume();
+    return ctx;
+  };
+  ['pointerdown','keydown','touchstart'].forEach(ev=>window.addEventListener(ev,()=>{if(enabled)ensure();},{passive:true}));
+  const env=(g,t,a,peak,dec)=>{g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(0.0001,t+a+dec);};
+  function noise(t,dur,{type='bandpass',f=2000,f2=null,q=1,vol=.3,a=.004}={}){
+    const s=ctx.createBufferSource();s.buffer=noiseBuf;s.playbackRate.value=.8+Math.random()*.4;
+    const fl=ctx.createBiquadFilter();fl.type=type;fl.frequency.setValueAtTime(f,t);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t+dur);fl.Q.value=q;
+    const g=ctx.createGain();env(g,t,a,vol,dur);s.connect(fl);fl.connect(g);g.connect(master);s.start(t,Math.random());s.stop(t+a+dur+.05);
+  }
+  function tone(t,freq,dur,{type='sine',vol=.2,a=.005,f2=null,det=0,lp=null}={}){
+    const o=ctx.createOscillator();o.type=type;o.frequency.setValueAtTime(freq,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);o.detune.value=det;
+    const g=ctx.createGain();env(g,t,a,vol,dur);
+    if(lp){const fl=ctx.createBiquadFilter();fl.type='lowpass';fl.frequency.value=lp;o.connect(fl);fl.connect(g);}else o.connect(g);
+    g.connect(master);o.start(t);o.stop(t+a+dur+.05);
+  }
+  const now=d=>ctx.currentTime+(d||0);
+  /* ses kütüphanesi */
+  const S_={
+    click(d){const t=now(d);noise(t,.025,{f:3200,q:2,vol:.12});tone(t,1400,.03,{type:'triangle',vol:.04});},
+    tick(d){const t=now(d);noise(t,.02,{f:5200,q:3,vol:.07});},
+    card(d){const t=now(d);noise(t,.11,{f:4200,f2:1400,q:.9,vol:.32});noise(t+.07,.05,{type:'lowpass',f:700,vol:.18});},
+    deck(d){const t=now(d);noise(t,.16,{f:2600,f2:900,q:.7,vol:.28,a:.02});noise(t+.12,.05,{type:'lowpass',f:600,vol:.2});},
+    paper(d){const t=now(d);for(let i=0;i<3;i++)noise(t+i*.05,.07,{f:3000+Math.random()*2500,q:1.2,vol:.13});},
+    rustle(d){const t=now(d);for(let i=0;i<7;i++)noise(t+i*.045+Math.random()*.02,.08,{f:2500+Math.random()*3500,q:1,vol:.16});},
+    stamp(d){const t=now(d);tone(t,150,.18,{f2:55,vol:.5,a:.002});noise(t,.06,{type:'lowpass',f:1200,vol:.35,a:.001});noise(t+.01,.03,{f:3500,q:2,vol:.12});},
+    clank(d,i){const t=now(d),p=1+((i*7)%5-2)*.03;
+      tone(t,210*p,.09,{type:'square',vol:.07,lp:1600,f2:160*p});tone(t,520*p,.06,{type:'triangle',vol:.08});
+      noise(t,.05,{type:'highpass',f:2500,vol:.13,a:.001});tone(t+.01,70,.12,{vol:.22,f2:45});},
+    chuff(d,n){const t=now(d);for(let i=0;i<n;i++)noise(t+i*.17,.16,{type:'lowpass',f:900-i*90,vol:.3-i*.04,a:.015});},
+    whistle(d,dur){const t=now(d);dur=dur||.7;
+      [622,740,880].forEach((f,i)=>{const o=ctx.createOscillator();o.type=i?'sine':'triangle';o.frequency.setValueAtTime(f*.97,t);o.frequency.linearRampToValueAtTime(f,t+.08);
+        const lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=5.5;lg.gain.value=f*.006;lfo.connect(lg);lg.connect(o.frequency);
+        const g=ctx.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(.09,t+.07);g.gain.setValueAtTime(.09,t+dur-.12);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+        o.connect(g);g.connect(master);o.start(t);lfo.start(t);o.stop(t+dur+.05);lfo.stop(t+dur+.05);});
+      noise(t,dur,{f:1800,q:.6,vol:.05,a:.06});},
+    bell(d,base){const t=now(d);base=base||1320;[[1,.22,1.1],[2.76,.07,.6],[5.4,.035,.35],[.5,.05,.9]].forEach(([m,v,dur])=>tone(t,base*m,dur,{vol:v,a:.002}));},
+    chime(d){S_.bell(d,1568);S_.bell((d||0)+.16,2093);},
+    horn(d){const t=now(d);[[311,0],[370,0],[311,.55],[370,.55]].forEach(([f,o])=>tone(t+o,f,.42,{type:'sawtooth',vol:.07,a:.04,lp:900}));},
+    err(d){const t=now(d);tone(t,165,.14,{type:'square',vol:.05,lp:900,f2:120});},
+    blip(d){const t=now(d);tone(t,880,.07,{type:'triangle',vol:.06});},
+    flap(n){const t=now();n=Math.min(n,16);for(let i=0;i<n;i++)noise(t+i*.024+Math.random()*.008,.012,{f:3800+Math.random()*1500,q:4,vol:.06,a:.001});},
+    fanfare(d){const t=now(d);[[523,0],[659,.14],[784,.28],[1047,.46]].forEach(([f,o],i)=>{tone(t+o,f,i===3?.9:.2,{type:'triangle',vol:.14,a:.01});tone(t+o,f*2,i===3?.6:.15,{vol:.04});});}
+  };
+  const play=(fn,...a)=>{if(!ensure())return;try{S_[fn](...a);}catch(e){}};
+  /* oyun durumundan olay çıkarma: aynı olay her cihazda bir kez çalar (çevrimiçi rakip hamleleri dahil) */
+  let prev=null;
+  function doneCount(vi){if(vi<0)return 0;try{return S.players[vi].tickets.filter(t=>connected(vi,t.a,t.b)).length;}catch(e){return 0;}}
+  function onRender(newFx){
+    if(!S)return;
+    const v=viewer(),vi=v?S.players.indexOf(v):-1;
+    const st={gid:S.gid,mine:myTurn(),over:!!S.over,last:S.turnsLeft!==null,done:doneCount(vi),rev:S.rev};
+    if(!prev||prev.gid!==S.gid){
+      if(!S.over&&S.rev<=3){play('whistle',.1,1.1);play('chuff',.2,4);}
+      prev=st;return;
+    }
+    if(!enabled){prev=st;return;}
+    let d=0,j=0;
+    (newFx||[]).forEach(e=>{
+      if(e.t==='draw'){play(e.src==='m'?'card':'deck',(j++)*.15);}
+      else if(e.t==='tick'){play('rustle',d);}
+      else if(e.t==='claim'){const r=R.find(x=>x.id===e.rid),n=r?r.len:3;for(let i=0;i<n;i++)play('clank',d+i*.12,i);d+=n*.12+.05;play('chuff',d,n>=4?3:2);if(n>=5)play('whistle',d+.25,.55);d+=.5;}
+    });
+    if(st.done>prev.done)play('chime',d+.1);
+    if(st.last&&!prev.last)play('horn',d+.2);
+    if(st.over&&!prev.over){const win=vi>=0&&S.result&&S.result[0].i===vi;play('whistle',d+.2,1.4);if(win)play('fanfare',d+1.6);else play('bell',d+1.6,880);}
+    else if(st.mine&&!prev.mine&&!st.over)play('bell',d+.15);
+    prev=st;
+  }
+  function sync(){document.querySelectorAll('[data-sfx-toggle]').forEach(b=>{b.textContent=enabled?'🔊':'🔇';b.setAttribute('aria-pressed',enabled);b.setAttribute('aria-label',enabled?'Ses açık':'Ses kapalı');b.title=b.getAttribute('aria-label');});}
+  function toggle(){enabled=!enabled;LS.set('ar-sound',enabled?'1':'0');sync();if(enabled){ensure();play('bell',0);}}
+  /* genel arayüz tıklamaları */
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('button,select,.tk,.opt');if(!b||b.disabled)return;
+    if(b.closest('#market')||b.matches('[data-sfx-toggle]'))return;
+    if(b.matches('[data-hc]'))return play('tick');
+    play('click');
+  },true);
+  return {on:()=>enabled,toggle,onRender,sync,flap:n=>play('flap',n),paper:()=>play('paper'),blip:()=>play('blip'),err:()=>play('err')};
+})();
+
 function render(){
   $('#room').hidden=MODE!=='online';
   if(MODE==='online')$('#room').innerHTML=`${T('room')} <b>${esc(ROOM)}</b>`;
   if(!S){setFlap(T('flap_welcome'));return;}
   if(fxGid!==S.gid){fxGid=S.gid;lastFx=S.fxSeq||0;$('#tokens').innerHTML='';}
-  const newFx=(S.fx||[]).filter(e=>e.seq>lastFx);lastFx=S.fxSeq||0;
+  const newFx=(S.fx||[]).filter(e=>e.seq>lastFx);lastFx=S.fxSeq||0;SFX.onRender(newFx);
+  if(!S.pending||tkHidden!==S.pending.nonce){const rb=$('#tkReopen');if(rb)rb.hidden=true;}
   const p=cp(),v=viewer(),vi=v?S.players.indexOf(v):-1,mine=myTurn();
   let flap,hint;
   if(S.over){flap=T('flap_winner',{n:S.players[S.result[0].i].name});hint=T('h_over');}
@@ -1337,7 +1452,7 @@ function setNews(q,text){
   const el=$('#news');el.innerHTML=`<span class="dot" style="background:${q.color}"></span><span></span>`;el.lastChild.textContent=`${q.name}: ${text}`;
   el.hidden=false;clearTimeout(newsTimer);newsTimer=setTimeout(()=>{el.hidden=true;},6000);
 }
-function openPop(id,x,y){popState={id,x,y};render();}
+function openPop(id,x,y){if(typeof SFX!=='undefined')SFX.paper();popState={id,x,y};render();}
 function closePop(){if(!popState)return;popState=null;$('#pop').hidden=true;if(S)render();}
 function payLabel(x){return `${x.use?`${x.use} ${cn(x.c)}`:''}${x.use&&x.wild?' + ':''}${x.wild?`${x.wild} ${T('loko')}`:''}`;}
 function drawPop(){
@@ -1380,18 +1495,25 @@ function uiMyTurn(){
   withCover(cp(),()=>{});
   if(MODE==='online'&&turnPing!==turnKey()){turnPing=turnKey();toast(T('t_your_turn'));}
 }
+var tkHidden=null;
+const TKL={tr:['Biletlerini seç','Kapat'],en:['Choose tickets','Close'],de:['Tickets wählen','Schließen'],es:['Elegir billetes','Cerrar'],it:['Scegli biglietti','Chiudi']};
+function tkReopenBtn(show){let b=$('#tkReopen');if(!b){b=document.createElement('button');b.id='tkReopen';b.className='btn primary';b.onclick=()=>{tkHidden=null;b.hidden=true;ticketKey=null;schedule();};document.body.appendChild(b);}b.textContent='🎫 '+(TKL[LANG]||TKL.en)[0];b.hidden=!show;}
 function uiNeedTickets(){
   if(ovKind==='lobby'||ovKind==='setup'||ovKind==='rules')return;
   const pd=S.pending;if(ticketKey===pd.nonce&&ovKind==='tickets')return;
+  if(tkHidden===pd.nonce){tkReopenBtn(true);return;}
+  tkReopenBtn(false);
   const p=S.players[pd.pi];
   withCover(p,()=>{
     ticketKey=pd.nonce;
     const sel=new Set(pd.offer.map(t=>t.id));
-    modal('tickets',`<h2>${T('tk_h')}</h2><p>${T('tk_p',{n:esc(p.name),m:pd.min})}</p><div class="opts">${pd.offer.map(t=>`<button class="opt tk" data-t="${t.id}" aria-pressed="true">${stubHTML(t,false)}</button>`).join('')}</div><div class="row"><button class="btn primary" data-ok>${T('tk_ok')}</button><span class="empty" data-msg></span></div>`,
+    modal('tickets',`<button class="dlgx" data-x aria-label="${(TKL[LANG]||TKL.en)[1]}" title="${(TKL[LANG]||TKL.en)[1]}">×</button><h2>${T('tk_h')}</h2><p>${T('tk_p',{n:esc(p.name),m:pd.min})}</p><div class="opts">${pd.offer.map(t=>`<button class="opt tk" data-t="${t.id}" aria-pressed="true">${stubHTML(t,false)}</button>`).join('')}</div><div class="row"><button class="btn primary" data-ok>${T('tk_ok')}</button><span class="empty" data-msg></span></div>`,
       root=>{
         const upd=()=>{root.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',sel.has(+b.dataset.t)));const ok=sel.size>=pd.min;root.querySelector('[data-ok]').disabled=!ok;root.querySelector('[data-msg]').textContent=ok?T('tk_sel',{n:sel.size}):T('tk_min',{n:pd.min});};
         root.querySelectorAll('[data-t]').forEach(b=>{const t=pd.offer.find(x=>x.id===+b.dataset.t);b.onclick=()=>{sel.has(t.id)?sel.delete(t.id):sel.add(t.id);upd();};b.onmouseenter=()=>{hotCities=[t.a,t.b];render();};b.onmouseleave=()=>{hotCities=null;render();};});
         root.querySelector('[data-ok]').onclick=()=>{if(!S.pending||S.pending.nonce!==pd.nonce)return closeModal();hotCities=null;closeModal();resolveTickets([...sel]);};
+        root.querySelector('[data-x]').onclick=()=>{hotCities=null;closeModal();if(!S.pending||S.pending.nonce!==pd.nonce)return;
+          if(pd.kind==='turn'){ticketKey=null;cancelTickets();}else{tkHidden=pd.nonce;tkReopenBtn(true);}};
         upd();
       });
   });
@@ -1403,7 +1525,7 @@ function uiResult(){
     root=>{const n=root.querySelector('[data-new]');if(n)n.onclick=()=>{closeModal();newGameButton();};root.querySelector('[data-x]').onclick=closeModal;});
 }
 var tt;
-function toast(t){const el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,2600);}
+function toast(t){if(typeof SFX!=='undefined')SFX.blip();const el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,2600);}
 
 /* ---------- online: oda, lobi, eşitleme ---------- */
 /* Ağ katmanı: Claude içinde Claude'un kaydını, kendi sitesinde Firebase Realtime Database'i kullanır.
@@ -1630,9 +1752,13 @@ function goFS(){try{const p=(fsEl.requestFullscreen||fsEl.webkitRequestFullscree
 function exitFS(){try{(document.exitFullscreen||document.webkitExitFullscreen).call(document);}catch(e){}}
 if(fsOK){$('#lsFs').hidden=false;$('#lsFs').onclick=()=>fsOn()?exitFS():goFS();}
 const PHQ=matchMedia('(pointer:coarse) and (max-height:540px)');
-if(fsOK)window.addEventListener('pointerup',function autoFS(){if(PHQ.matches&&lsOn&&!fsOn()&&LS.get('ar-nofs')!=='1')goFS();window.removeEventListener('pointerup',autoFS);});
-document.addEventListener('fullscreenchange',()=>{if(!fsOn()&&PHQ.matches)LS.set('ar-nofs','1');});
-$('#sheetClose').onclick=closeSheet;$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet();});
+const FSL={tr:['Tam ekran','Küçült'],en:['Full screen','Exit full'],de:['Vollbild','Beenden'],es:['Pantalla completa','Salir'],it:['Schermo intero','Esci']};
+function updFS(){const b=$('#lsFs');if(!b)return;const L=FSL[LANG]||FSL.en,on=fsOn();b.querySelector('.fst').textContent=on?L[1]:L[0];b.setAttribute('aria-label',on?L[1]:L[0]);b.classList.toggle('on',on);}
+document.addEventListener('fullscreenchange',updFS);document.addEventListener('webkitfullscreenchange',updFS);
+if(matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches)$('#lsFs').hidden=true;
+updFS();
+$('#sheetClose').onclick=closeSheet;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sfx-toggle]');if(b){e.preventDefault();SFX.toggle();}});SFX.sync();$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet();});
 function applyPhoneLayout(){
   if(LSQ.matches||PTQ.matches)enterLS();else exitLS();
   $('#ls').classList.toggle('pt',!LSQ.matches&&PTQ.matches);
@@ -1665,6 +1791,7 @@ function setLang(l){
   else if(ovKind==='lobby'&&lastLobby){renderLobby(lastLobby);}
   else if(ovKind==='tickets'||ovKind==='result'||ovKind==='cover'){const k=ovKind;closeModal();ticketKey=null;coverKey=k==='cover'?null:coverKey;if(k==='result'){resultKey=null;uiResult();}else schedule();}
   if(sheetKind)$('#sheetTitle').textContent=T(SHEETS[sheetKind][0]);
+  if(typeof updFS==='function')updFS();
   if(S)render();
 }
 $('#ov').addEventListener('change',e=>{if(e.target.id==='setupLang')setLang(e.target.value);});
