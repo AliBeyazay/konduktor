@@ -713,6 +713,35 @@ body.lsmode .app{display:none}
 @media (orientation:landscape) and (max-height:540px){.dlg-lobby .code{font-size:34px;letter-spacing:.3em;padding:0;line-height:1.1}.dlg-lobby{width:min(760px,100%)}}
 .instb{border-color:var(--brass);box-shadow:0 0 0 1px #7d5f22,0 0 0 3px #e6c77c55}
 .iosteps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.35}
+
+/* geçiş efektleri */
+#shallow,#texture{opacity:0;transition:opacity .45s ease}
+#shallow.ready,#texture.ready{opacity:1}
+#map.mapin{animation:mapin .42s ease-out}
+@keyframes mapin{from{opacity:.25;filter:saturate(.6)}}
+#map{transition:opacity .14s ease,filter .14s ease}
+body.mapswap #map{opacity:.25;filter:blur(1.5px) saturate(.6)}
+.mapb{position:relative;transition:box-shadow .18s,border-color .18s,background-color .18s,transform .12s}
+.mapb:active:not(:disabled){transform:scale(.97)}
+.mapb.busy small{visibility:hidden;position:relative}
+.mapb.busy small::after{content:attr(data-bz);visibility:visible;position:absolute;left:0;top:0;white-space:nowrap;color:var(--oxblood);font-weight:700}
+.mapb.busy::before,.btn.busy::before{content:"";position:absolute;right:10px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .7s linear infinite;color:var(--oxblood)}
+.btn.busy{position:relative;padding-right:32px;opacity:.85}
+@keyframes spin{to{transform:rotate(360deg)}}
+.overlay.fresh{animation:ovin .2s ease-out}
+.overlay.fresh>.dlg{animation:dlgin .28s cubic-bezier(.2,.8,.25,1)}
+@keyframes ovin{from{background-color:#120c0700}}
+@keyframes dlgin{from{opacity:0;transform:translateY(14px) scale(.97)}}
+.sheet:not([hidden]){animation:ovin .18s ease-out}
+.sheet:not([hidden]) .sheetpanel{animation:dlgin .24s cubic-bezier(.2,.8,.25,1)}
+.busyov{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:#120c0788;animation:ovin .2s ease-out}
+.busyov[hidden]{display:none}
+.bz{display:flex;flex-direction:column;align-items:center;gap:10px;background:var(--paper);padding:16px 22px 14px;border-radius:6px;box-shadow:0 14px 40px #000a;font-weight:700;color:var(--ink);animation:dlgin .28s cubic-bezier(.2,.8,.25,1)}
+.bztrack{position:relative;width:170px;height:16px;overflow:hidden;border-bottom:2px dashed #6b5842aa}
+.bztrain{position:absolute;left:0;top:0;display:flex;gap:2px;color:var(--oxblood);animation:bzrun 1.5s linear infinite}
+.bztrain svg{width:28px;height:16px}
+@keyframes bzrun{from{transform:translateX(-96px)}to{transform:translateX(176px)}}
+@media (prefers-reduced-motion:reduce){#map.mapin,.overlay.fresh,.overlay.fresh>.dlg,.sheet:not([hidden]),.sheet:not([hidden]) .sheetpanel,.bz,.busyov{animation:none}#shallow,#texture,#map{transition:none}.bztrain{animation-duration:3s}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -786,6 +815,7 @@ body.lsmode .app{display:none}
 <div class="rotate" id="rotate" hidden><div class="rotbox"><svg viewBox="0 0 80 80" width="84" height="84" aria-hidden="true"><rect x="22" y="10" width="36" height="60" rx="6" fill="none" stroke="#f0e4c8" stroke-width="3"/><path d="M14 58a30 30 0 0 1 0-36" fill="none" stroke="#e6c77c" stroke-width="3" stroke-linecap="round"/><path d="M8 26l6-5 3 7" fill="none" stroke="#e6c77c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h2 data-i18n="rot_h">Telefonu yan çevir</h2><p data-i18n="rot_p">Harita ve kartlar yatay ekranda birlikte görünür; kaydırmadan oynarsın.</p><button class="btn" id="rotateSkip" data-i18n="rot_btn">Dikey devam et</button></div></div>
 <div id="pop" role="dialog" data-i18n-aria="aria_pop" aria-label="Hat bilgisi" hidden></div>
 <div class="overlay" id="ov" hidden></div>
+<div class="busyov" id="busy" hidden role="status" aria-live="polite"><div class="bz"><div class="bztrack" aria-hidden="true"><div class="bztrain"><svg viewBox="0 0 34 20"><use href="#w-piece"/></svg><svg viewBox="0 0 34 20"><use href="#w-piece"/></svg><svg viewBox="0 0 34 20"><use href="#w-piece"/></svg></div></div><span id="busyT"></span></div></div>
 <div id="toast" hidden></div>
 
 <script>/* qrcode-generator 1.4.4 — (c) 2009 Kazuhiko Arase, MIT lisansı — http://www.d-project.com/ */
@@ -914,6 +944,11 @@ Object.assign(I18N.en,{"pwa_btn": "📲 Install as app", "pwa_done": "Kondüktö
 Object.assign(I18N.de,{"pwa_btn": "📲 Als App installieren", "pwa_done": "Kondüktör wurde zum Startbildschirm hinzugefügt", "pwa_ios1": "Tippe in Safari auf <b>Teilen</b> (Quadrat mit Pfeil nach oben).", "pwa_ios2": "Wähle <b>Zum Home-Bildschirm</b>.", "pwa_ios3": "Tippe auf <b>Hinzufügen</b>. Kondüktör startet dann im Vollbild.", "pwa_ok": "OK"});
 Object.assign(I18N.es,{"pwa_btn": "📲 Instalar como app", "pwa_done": "Kondüktör se añadió a tu pantalla de inicio", "pwa_ios1": "Toca el icono <b>Compartir</b> (cuadrado con flecha) en Safari.", "pwa_ios2": "Elige <b>Añadir a pantalla de inicio</b>.", "pwa_ios3": "Toca <b>Añadir</b>. Kondüktör se abrirá a pantalla completa.", "pwa_ok": "Vale"});
 Object.assign(I18N.it,{"pwa_btn": "📲 Installa come app", "pwa_done": "Kondüktör è stato aggiunto alla schermata Home", "pwa_ios1": "Tocca l'icona <b>Condividi</b> (quadrato con freccia) in Safari.", "pwa_ios2": "Scegli <b>Aggiungi alla schermata Home</b>.", "pwa_ios3": "Tocca <b>Aggiungi</b>. Kondüktör si aprirà a schermo intero.", "pwa_ok": "OK"});
+Object.assign(I18N.tr,{bz_map:'Harita hazırlanıyor…',bz_wait:'Lütfen bekle…',bz_room:'Oda kuruluyor…'});
+Object.assign(I18N.en,{bz_map:'Preparing map…',bz_wait:'Please wait…',bz_room:'Setting up room…'});
+Object.assign(I18N.de,{bz_map:'Karte wird vorbereitet…',bz_wait:'Bitte warten…',bz_room:'Raum wird eingerichtet…'});
+Object.assign(I18N.es,{bz_map:'Preparando mapa…',bz_wait:'Espera un momento…',bz_room:'Creando sala…'});
+Object.assign(I18N.it,{bz_map:'Preparo la mappa…',bz_wait:'Attendi…',bz_room:'Creo la stanza…'});
 function T(k,p){let s=I18N[LANG]&&I18N[LANG][k];if(s==null)s=I18N.tr[k];if(s==null)return k;if(p)s=s.replace(/\{(\w+)\}/g,(m,x)=>p[x]!=null?p[x]:m);return s;}
 const cn=c=>T('c_'+c);
 const cname=id=>(CITYN[LANG]&&CITYN[LANG][id])||CITY[id][0];
@@ -1862,7 +1897,12 @@ function mountainMarks(){
   return d;
 }
 /* kıyı sığlığı ve arazi dokusu: bir kez tuvale çizilip resim olarak gömülür */
+var BASECACHE={};
+function setBase(el,u){if(!el)return;el.classList.remove('ready');el.setAttribute('href',u);const on=()=>el.classList.add('ready');if(el.decode)el.decode().then(on,on);else requestAnimationFrame(on);}
 function paintBase(){
+  const key=MAP_ID+':'+MW+'x'+MH,hit=BASECACHE[key];
+  if(hit){setBase(document.getElementById('shallow'),hit[0]);setBase(document.getElementById('texture'),hit[1]);return;}
+  const out=[];
   const K=2,W=MW,H=MH;
   const mk=()=>{const c=document.createElement('canvas');c.width=W*K;c.height=H*K;const x=c.getContext('2d');x.scale(K,K);return [c,x];};
   const land=new Path2D(LAND_D);
@@ -1874,13 +1914,17 @@ function paintBase(){
     const [c1,g]=mk();
     g.lineJoin='round';
     /* açık deniz daha koyu: kıyıdan uzaklaştıkça derinleşen ton */
-    g.fillStyle='rgba(28,66,82,0.17)';g.fillRect(0,0,W,H);
-    g.globalCompositeOperation='destination-out';g.filter='blur(46px)';g.lineWidth=150;g.stroke(land);g.fill(land);
-    g.filter='blur(14px)';g.lineWidth=46;g.stroke(land);
+    /* yumuşak katmanlar düşük çözünürlükte çizilip büyütülür (bulanıklık çok daha hızlı) */
+    const lo=s=>{const c=document.createElement('canvas');c.width=Math.ceil(W*s);c.height=Math.ceil(H*s);const x=c.getContext('2d');x.scale(s,s);return [c,x];};
+    {const s=.5,[lc,q]=lo(s);q.lineJoin='round';
+     q.fillStyle='rgba(28,66,82,0.17)';q.fillRect(0,0,W,H);
+     q.globalCompositeOperation='destination-out';q.filter=`blur(${46/K*s}px)`;q.lineWidth=150;q.stroke(land);q.fill(land);
+     q.filter=`blur(${14/K*s}px)`;q.lineWidth=46;q.stroke(land);
+     g.imageSmoothingQuality='high';g.drawImage(lc,0,0,W,H);}
     g.filter='none';g.globalCompositeOperation='source-over';
     const N=6,gap=4.4;
     for(let k=N;k>=1;k--){const a=0.62*(1-(k-1)/N);g.strokeStyle=`rgba(52,96,104,${a.toFixed(3)})`;g.lineWidth=k*gap*2+1.1;g.stroke(land);g.strokeStyle='#a6c0b8';g.lineWidth=k*gap*2-0.3;g.stroke(land);}
-    document.getElementById('shallow').setAttribute('href',c1.toDataURL('image/png'));
+    out[0]=c1;
     /* kâğıt dokusu, kıyı boyası, dağ gölgesi, lekeler, köşe kararması */
     const [c2,t]=mk();
     grain(t,20);
@@ -1922,14 +1966,16 @@ function paintBase(){
        const ox=x1===x2?1.8:0,oy=y1===y2?1.8:0;t.strokeStyle=`rgba(255,252,238,${.34*s})`;t.beginPath();t.moveTo(x1+ox,y1+oy);t.lineTo(x2+ox,y2+oy);t.stroke();t.restore();};
      const edge=(x0,y0,x1,y1,rx,ry,rw,rh)=>{const gr=t.createLinearGradient(x0,y0,x1,y1);gr.addColorStop(0,'rgba(110,72,34,0.2)');gr.addColorStop(1,'rgba(110,72,34,0)');t.fillStyle=gr;t.fillRect(rx,ry,rw,rh);};
      edge(0,0,0,26,0,0,W,26);edge(0,H,0,H-26,0,H-26,W,26);edge(0,0,26,0,0,0,26,H);edge(W,0,W-26,0,W-26,0,26,H);
-     t.filter='blur(1px)';for(let i=0;i<34;i++){const x=rnd()*W,y=rnd()*H,r=.8+rnd()*rnd()*4.5;t.fillStyle=`rgba(130,86,40,${(.06+rnd()*.12).toFixed(3)})`;t.beginPath();t.arc(x,y,r,0,Math.PI*2);t.fill();}
+     for(let i=0;i<34;i++){const x=rnd()*W,y=rnd()*H,r=.8+rnd()*rnd()*4.5,al=(.06+rnd()*.12);const gr=t.createRadialGradient(x,y,Math.max(0,r-.5),x,y,r+.75);gr.addColorStop(0,`rgba(130,86,40,${al.toFixed(3)})`);gr.addColorStop(1,'rgba(130,86,40,0)');t.fillStyle=gr;t.beginPath();t.arc(x,y,r+.75,0,Math.PI*2);t.fill();}
      t.filter='none';}
-    t.filter='blur(18px)';
-    for(let i=0;i<7;i++){t.fillStyle=`rgba(140,100,50,${(0.05+rnd()*0.05).toFixed(3)})`;t.beginPath();t.ellipse(rnd()*W,rnd()*H,40+rnd()*90,30+rnd()*60,rnd()*3,0,Math.PI*2);t.fill();}
-    t.filter='none';
+    {const s=.25,[lc,q]=lo(s);q.filter=`blur(${18/K*s}px)`;
+     for(let i=0;i<7;i++){q.fillStyle=`rgba(140,100,50,${(0.05+rnd()*0.05).toFixed(3)})`;q.beginPath();q.ellipse(rnd()*W,rnd()*H,40+rnd()*90,30+rnd()*60,rnd()*3,0,Math.PI*2);q.fill();}
+     t.imageSmoothingQuality='high';t.drawImage(lc,0,0,W,H);}
     
-    document.getElementById('texture').setAttribute('href',c2.toDataURL('image/png'));
+    out[1]=c2;
   }catch(e){}
+  const enc=cv=>new Promise(res=>{if(!cv)return res('');try{if(cv.toBlob&&window.URL&&URL.createObjectURL)cv.toBlob(b=>res(b?URL.createObjectURL(b):cv.toDataURL('image/png')),'image/png');else res(cv.toDataURL('image/png'));}catch(e){res('');}});
+  Promise.all([enc(out[0]),enc(out[1])]).then(u=>{if(u[0]&&u[1])BASECACHE[key]=u;if(MAP_ID+':'+MW+'x'+MH!==key)return;setBase(document.getElementById('shallow'),u[0]);setBase(document.getElementById('texture'),u[1]);});
 }
 function geom(r){
   const A=C[r.a],B=C[r.b],dx=B.x-A.x,dy=B.y-A.y,d=Math.hypot(dx,dy),ux=dx/d,uy=dy/d,nx=-uy,ny=ux,off=r.off*6.2,pad=12,gap=3;
@@ -1970,7 +2016,7 @@ function buildMap(){
   h+=`<g id="claimed"></g><g id="pathhint"></g><g id="cities">`;
   for(const k in C){const c=C[k],lo=MU.lbl&&MU.lbl[k];const lx=lo?c.x+lo[0]:c.x>MW-60?c.x-30:c.x<60?c.x+20:c.x;h+=`<g class="city" data-c="${k}"><circle class="halo" cx="${c.x}" cy="${c.y}" r="11"/><circle class="halo h2" cx="${c.x}" cy="${c.y}" r="11"/><circle class="ring" cx="${c.x}" cy="${c.y}" r="12"/><circle class="dot" cx="${c.x}" cy="${c.y}" r="6.5"/><circle class="pip" cx="${c.x}" cy="${c.y}" r="2.2"/><text x="${lx}" y="${lo?c.y+lo[1]:c.y+20}"${lo&&lo[2]?` style="text-anchor:${lo[2]}"`:''}>${cname(k)}</text></g>`;}
   h+=`</g>`;
-  $('#map').innerHTML=h;
+  $('#map').innerHTML=h;{const m=$('#map');m.classList.remove('mapin');void m.getBoundingClientRect();m.classList.add('mapin');}
   $('#map').onclick=(e=>{if(suppressClick){suppressClick=false;return;}pickRoute(e);});
   paintBase();
 }
@@ -2315,7 +2361,15 @@ function drawPop(){
   if(!narrow){const w=el.offsetWidth,h=el.offsetHeight;el.style.left=Math.max(8,Math.min(innerWidth-w-8,popState.x+16))+'px';el.style.top=Math.max(8,Math.min(innerHeight-h-8,popState.y+16))+'px';}
   else{el.style.left='';el.style.top='';}
 }
-function modal(kind,html,bind){const ov=$('#ov');ov.innerHTML=`<div class="dlg dlg-${kind}" role="dialog" aria-modal="true">${html}</div>`;ov.hidden=false;ovKind=kind;bind&&bind(ov);if(S)render();const f=ov.querySelector('button:not([disabled]),input');f&&f.focus();}
+const afterPaint=fn=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(fn,0)));
+let swapTok=0;
+function mapSwap(id,done){const tok=++swapTok;document.body.classList.add('mapswap');
+  setTimeout(()=>afterPaint(()=>{if(tok!==swapTok)return;useMap(id);document.body.classList.remove('mapswap');done&&done();}),140);}
+let busyTimer=null;
+function showBusy(txt,delay){clearTimeout(busyTimer);busyTimer=setTimeout(()=>{const b=$('#busy');$('#busyT').textContent=txt||T('bz_wait');b.hidden=false;},delay==null?180:delay);}
+function hideBusy(){clearTimeout(busyTimer);busyTimer=null;const b=$('#busy');if(b)b.hidden=true;}
+function btnBusy(b,on){if(!b)return;b.classList.toggle('busy',!!on);b.disabled=!!on;b.setAttribute('aria-busy',!!on);}
+function modal(kind,html,bind){const ov=$('#ov');const fresh=ov.hidden;ov.classList.toggle('fresh',fresh);ov.innerHTML=`<div class="dlg dlg-${kind}" role="dialog" aria-modal="true">${html}</div>`;ov.hidden=false;ovKind=kind;bind&&bind(ov);if(S)render();const f=ov.querySelector('button:not([disabled]),input');f&&f.focus();}
 function closeModal(){$('#ov').hidden=true;$('#ov').innerHTML='';ovKind=null;if(S)render();}
 const turnKey=()=>`${S.gid}-${S.turnNo}-${S.cur}-${S.phase}-${S.setupI}`;
 function withCover(p,then){
@@ -2465,7 +2519,7 @@ function renderLobby(d){lastLobby=d;
       if(INVITE===d.code){INVITE=null;try{history.replaceState(null,'',location.pathname);}catch(e){}}
       const bb=root.querySelector('[data-bot]');if(bb)bb.onclick=()=>mutateRoom(d.code,x=>{if(x.seats.length>=5)return false;const used=x.seats.map(s=>s.name);x.seats.push({uid:null,name:[0,1,2,3,4].map(botName).find(n=>!used.includes(n))||T('bot_prefix'),isBot:true,color:firstFree(x.seats)});}).catch(writeError);
       root.querySelectorAll('[data-diff]').forEach(b=>b.onclick=()=>{const k=b.dataset.diff;LS.set('ar-diff',k);mutateRoom(d.code,x=>{x.diff=k;}).catch(writeError);});
-      root.querySelectorAll('[data-map]').forEach(b=>b.onclick=()=>{const k=b.dataset.map;setupMap=k;LS.set('ar-map',k);mutateRoom(d.code,x=>{x.map=k;}).catch(writeError);});
+      root.querySelectorAll('[data-map]').forEach(b=>b.onclick=()=>{const k=b.dataset.map;if(k!==setupMap){root.querySelectorAll('[data-map]').forEach(x=>{x.setAttribute('aria-checked',x===b);x.classList.toggle('busy',x===b);});}setupMap=k;LS.set('ar-map',k);mutateRoom(d.code,x=>{x.map=k;}).catch(writeError);});
       const sb=root.querySelector('[data-start]');if(sb)sb.onclick=()=>{closeModal();newGame(d.seats,ME,d.diff||'medium',d.map||'eu');};
       root.querySelector('[data-leave]').onclick=async()=>{
         const code=d.code;
@@ -2530,7 +2584,7 @@ function diffHTML(cur,editable){
 /* ---------- kurulum ekranı ---------- */
 var setupMap=(()=>{try{const v=localStorage.getItem('ar-map');return ['us','as','af','sa'].includes(v)?v:'eu';}catch(e){return 'eu';}})();
 function mapHTML(cur,editable){
-  return `<div class="field"><label>${T('map_label')}</label><div class="mapsel" role="radiogroup" aria-label="${T('map_label')}">${['eu','us','as','af','sa'].map(k=>`<button class="mapb mapb-${k}" role="radio" aria-checked="${k===cur}" data-map="${k}" ${editable?'':'disabled'}><b>${T('map_'+k)}</b><small>${T('map_'+k+'_sub')}</small></button>`).join('')}</div></div>`;
+  return `<div class="field"><label>${T('map_label')}</label><div class="mapsel" role="radiogroup" aria-label="${T('map_label')}">${['eu','us','as','af','sa'].map(k=>`<button class="mapb mapb-${k}" role="radio" aria-checked="${k===cur}" data-map="${k}" ${editable?'':'disabled'}><b>${T('map_'+k)}</b><small data-bz="${T('bz_map')}">${T('map_'+k+'_sub')}</small></button>`).join('')}</div></div>`;
 }
 var setupCfg=[{name:T('player_n',{n:1}),isBot:false,color:PCOL[0],auto:true},{name:botName(0),isBot:true,color:PCOL[1],auto:true},{name:botName(1),isBot:true,color:PCOL[2],auto:true}],setupTab=(typeof location!=='undefined'&&/[?&]oda=/i.test(location.search))?'online':'local';
 /* dil değişince kullanıcının değiştirmediği varsayılan adları yeni dile çevir */
@@ -2559,7 +2613,8 @@ function showSetup(){
     root=>{
       root.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{setupTab=b.dataset.tab;redraw();});
       root.querySelectorAll('[data-map]').forEach(b=>b.onclick=()=>{if(setupTab==='local'){const s=()=>setupCfg.forEach((c,i)=>{const el=root.querySelector('#pn'+i);if(el){const v=el.value.trim();if(v!==c.name)c.auto=false;c.name=v||T('player_n',{n:i+1});}});s();}
-        setupMap=b.dataset.map;LS.set('ar-map',setupMap);if(!S||S.over)useMap(setupMap);redraw();});
+        setupMap=b.dataset.map;LS.set('ar-map',setupMap);
+        if((!S||S.over)&&setupMap!==MAP_ID){root.querySelectorAll('[data-map]').forEach(x=>{x.setAttribute('aria-checked',x===b);x.classList.toggle('busy',x===b);});mapSwap(setupMap,redraw);}else redraw();});
       const cx=root.querySelector('[data-cancel]');if(cx)cx.onclick=()=>{closeModal();schedule();};
       {const hb=root.querySelector('[data-how]');if(hb)hb.onclick=()=>showRules(true);}
       if(INVITE&&setupTab==='online'){const mi=root.querySelector('#myname');if(mi){setTimeout(()=>{mi.focus();mi.select();},0);mi.onkeydown=e=>{if(e.key==='Enter'){const jb=root.querySelector('[data-join]');jb&&jb.click();}};}}
@@ -2575,8 +2630,8 @@ function showSetup(){
         root.querySelector('[data-go]').onclick=()=>{sync();leaveRoom();closeModal();newGame(setupCfg.map(c=>({...c})),null,setupDiff,setupMap);};
       }else{
         const nm=()=>{const v=(root.querySelector('#myname')||{}).value;MYNAME=(v||'').trim()||T('player');LS.set('ar-name',MYNAME);return MYNAME;};
-        const cb=root.querySelector('[data-create]');if(cb)cb.onclick=async()=>{cb.disabled=true;const n=nm();leaveRoom();closeModal();await createRoom(n);};
-        const jb=root.querySelector('[data-join]');if(jb)jb.onclick=()=>{const n=nm();leaveRoom();joinRoom(root.querySelector('#code').value,n);};
+        const cb=root.querySelector('[data-create]');if(cb)cb.onclick=async()=>{btnBusy(cb,true);const n=nm();leaveRoom();closeModal();showBusy(T('bz_room'),0);try{await createRoom(n);}finally{hideBusy();}};
+        const jb=root.querySelector('[data-join]');if(jb)jb.onclick=async()=>{const n=nm();btnBusy(jb,true);leaveRoom();try{await joinRoom(root.querySelector('#code').value,n);}finally{if(jb.isConnected)btnBusy(jb,false);}};
         const bk=root.querySelector('[data-back]');if(bk)bk.onclick=()=>{const n=nm();leaveRoom();joinRoom(LS.get('ar-room'),n);};
         const ci=root.querySelector('#code');if(ci)ci.onkeydown=e=>{if(e.key==='Enter')jb.click();};
       }
