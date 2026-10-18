@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#2b1d13"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Kondüktör"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1a3328"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Kondüktör"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Kondüktör</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;800&display=swap">
@@ -19,7 +19,7 @@
   --mapsc:"IM Fell English SC","IM Fell English",Georgia,"Songti SC","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
   color-scheme:light;
 }
-html,body{background:var(--wood);color:var(--ink);margin:0}
+html{background:#1a3328}html,body{background:var(--wood);color:var(--ink);margin:0}
 body{font-family:var(--body);font-size:14px;line-height:1.45;
   background:
     radial-gradient(120% 80% at 50% 0%,#00000000 40%,#0000004d 100%),
@@ -790,7 +790,13 @@ body.hmon{overflow:hidden}
 .hmtag{font-family:var(--map);font-style:italic;font-size:clamp(14px,3.6vmin,18px);color:#e9dcbbd9}
 .hmlogo.sm .hmemb{width:64px}.hmlogo.sm .hmword{font-size:28px}
 /* splash */
-.hmsplash{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px}
+.home[data-v="splash"]{background:#1a3328}
+.home[data-v="splash"] .hmbg,.home[data-v="splash"]::after{display:none}
+.home[data-v="splash"] .hmview{animation:none}
+.hmsplash{flex:1;position:relative}
+.hmsplash .hmemb{position:absolute;left:50%;top:50%;width:150px;transform:translate(-50%,-50%)}
+.hmsplash .hmsub{position:absolute;left:0;right:0;top:calc(50% + 95px);display:flex;flex-direction:column;align-items:center;gap:22px;animation:hmfade .5s ease-out .1s both}
+@keyframes hmfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .hmload{width:150px;height:4px;border-radius:2px;background:#ffffff1f;overflow:hidden}
 .hmload i{display:block;height:100%;width:40%;background:var(--brasshi);border-radius:2px;animation:hmld 1.1s ease-in-out 4}
 @keyframes hmld{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
@@ -906,7 +912,7 @@ body.hmon{overflow:hidden}
   .hmlogin{flex-direction:row;gap:36px}
   .hmlogin .hmlang{position:absolute;top:10px;right:14px}
   .hmprof{width:min(860px,100%);display:grid;grid-template-columns:minmax(220px,300px) 1fr;align-items:start}
-  .hmsplash .hmemb{width:min(110px,26vh)}
+  .hmsplash .hmemb{width:120px}.hmsplash .hmsub{top:calc(50% + 72px);gap:14px}.hmsplash .hmword{font-size:34px}
 }
 @media (min-width:900px) and (min-height:600px){
   .hmprof{width:min(900px,100%);display:grid;grid-template-columns:320px 1fr;align-items:start}
@@ -984,7 +990,7 @@ body.hmon{overflow:hidden}
 <div class="sheet" id="sheet" hidden><div class="sheetpanel" role="dialog" aria-modal="true"><div class="sheethead"><h2 id="sheetTitle" class="sr"></h2><div class="sheettabs" id="sheetTabs" role="tablist"><button role="tab" data-sheet="players" data-i18n="h_players">Tarife</button><button role="tab" data-sheet="tickets" data-i18n="tk_btn">Biletler</button><button role="tab" data-sheet="log" data-i18n="h_log">Telgraf</button><button role="tab" data-sheet="rules" data-i18n="rules_tab">Kurallar</button><button role="tab" data-sheet="settings" data-i18n="settings">Ayarlar</button></div><button class="sheetx" id="sheetClose" data-i18n-aria="close" aria-label="Kapat">×</button></div><div class="sheetbody" id="sheetBody"></div></div></div>
 <div class="rotate" id="rotate" hidden><div class="rotbox"><svg viewBox="0 0 80 80" width="84" height="84" aria-hidden="true"><rect x="22" y="10" width="36" height="60" rx="6" fill="none" stroke="#f0e4c8" stroke-width="3"/><path d="M14 58a30 30 0 0 1 0-36" fill="none" stroke="#e6c77c" stroke-width="3" stroke-linecap="round"/><path d="M8 26l6-5 3 7" fill="none" stroke="#e6c77c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h2 data-i18n="rot_h">Telefonu yan çevir</h2><p data-i18n="rot_p">Harita ve kartlar yatay ekranda birlikte görünür; kaydırmadan oynarsın.</p><button class="btn" id="rotateSkip" data-i18n="rot_btn">Dikey devam et</button></div></div>
 <div id="pop" role="dialog" data-i18n-aria="aria_pop" aria-label="Hat bilgisi" hidden></div>
-<div class="home" id="home" hidden><div class="hmbg"></div><div class="hmview"></div></div>
+<div class="home" id="home" data-v="splash"><div class="hmbg"></div><div class="hmview"><div class="hmsplash"><div class="hmemb" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><linearGradient id="hmbr0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dc9c"/><stop offset=".55" stop-color="#b8913f"/><stop offset="1" stop-color="#7d5f22"/></linearGradient></defs><circle cx="60" cy="60" r="57" fill="url(#hmbr0)"/><circle cx="60" cy="60" r="50" fill="#1e3a2d" stroke="#0e1f17" stroke-width="2"/><circle cx="60" cy="60" r="44" fill="none" stroke="#e6c77c" stroke-width="1" stroke-dasharray="2 4" opacity=".7"/><path d="M22 74h76M22 82h76" stroke="#e6c77c" stroke-width="2.4" stroke-linecap="round"/><path d="M28 70v16M38 70v16M48 70v16M58 70v16M68 70v16M78 70v16M88 70v16" stroke="#e6c77c" stroke-width="1.6" opacity=".55"/><g fill="#f0e4c8"><rect x="27" y="50" width="20" height="16" rx="2"/><rect x="50" y="50" width="20" height="16" rx="2"/><path d="M73 66V46h10l4 6h6v14Z"/><rect x="77" y="40" width="5" height="7" rx="1"/></g><g fill="#1e3a2d"><circle cx="32" cy="67" r="2.6"/><circle cx="42" cy="67" r="2.6"/><circle cx="55" cy="67" r="2.6"/><circle cx="65" cy="67" r="2.6"/><circle cx="79" cy="67" r="2.9"/><circle cx="89" cy="67" r="2.9"/></g><path d="M47 58h3M70 58h3" stroke="#f0e4c8" stroke-width="2"/><path d="M60 22l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.6-4.8 2.6.9-5.4-3.9-3.8 5.4-.8Z" fill="#e6c77c"/></svg></div><div class="hmsub"><div class="hmword">KONDÜKTÖR</div><div class="hmload" aria-hidden="true"><i></i></div></div></div></div></div>
 <div class="overlay" id="ov" hidden></div>
 <div class="busyov" id="busy" hidden role="status" aria-live="polite"><div class="bz"><div class="bztrack" aria-hidden="true"><div class="bztrain"><svg viewBox="0 0 34 20"><use href="#w-piece"/></svg><svg viewBox="0 0 34 20"><use href="#w-piece"/></svg><svg viewBox="0 0 34 20"><use href="#w-piece"/></svg></div></div><span id="busyT"></span></div></div>
 <div id="toast" hidden></div>
@@ -3872,7 +3878,8 @@ function vSettings(){
     <div class="hmrow"><span>${T('pf_acct')}</span><button class="btn" data-hgo="profile">${esc(acctName())}</button></div>
     <div class="hmver">Kondüktör ${APPV}</div></div></div>`;
 }
-function vSplash(){return `<div class="hmsplash">${logoHTML()}<div class="hmload" aria-hidden="true"><i></i></div></div>`;}
+const SPLASH_HTML=`<div class="hmsplash"><div class="hmemb" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><linearGradient id="hmbr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dc9c"/><stop offset=".55" stop-color="#b8913f"/><stop offset="1" stop-color="#7d5f22"/></linearGradient></defs><circle cx="60" cy="60" r="57" fill="url(#hmbr)"/><circle cx="60" cy="60" r="50" fill="#1e3a2d" stroke="#0e1f17" stroke-width="2"/><circle cx="60" cy="60" r="44" fill="none" stroke="#e6c77c" stroke-width="1" stroke-dasharray="2 4" opacity=".7"/><path d="M22 74h76M22 82h76" stroke="#e6c77c" stroke-width="2.4" stroke-linecap="round"/><path d="M28 70v16M38 70v16M48 70v16M58 70v16M68 70v16M78 70v16M88 70v16" stroke="#e6c77c" stroke-width="1.6" opacity=".55"/><g fill="#f0e4c8"><rect x="27" y="50" width="20" height="16" rx="2"/><rect x="50" y="50" width="20" height="16" rx="2"/><path d="M73 66V46h10l4 6h6v14Z"/><rect x="77" y="40" width="5" height="7" rx="1"/></g><g fill="#1e3a2d"><circle cx="32" cy="67" r="2.6"/><circle cx="42" cy="67" r="2.6"/><circle cx="55" cy="67" r="2.6"/><circle cx="65" cy="67" r="2.6"/><circle cx="79" cy="67" r="2.9"/><circle cx="89" cy="67" r="2.9"/></g><path d="M47 58h3M70 58h3" stroke="#f0e4c8" stroke-width="2"/><path d="M60 22l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.6-4.8 2.6.9-5.4-3.9-3.8 5.4-.8Z" fill="#e6c77c"/></svg></div><div class="hmsub"><div class="hmword">KONDÜKTÖR</div><div class="hmload" aria-hidden="true"><i></i></div></div></div>`;
+function vSplash(){return SPLASH_HTML;}
 function hmRender(){
   const h=hmEl();if(!h)return;const v=HMV||'home';
   h.dataset.v=v;
