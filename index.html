@@ -895,6 +895,7 @@ body.hmon{overflow:hidden}
 .hmsw i::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0005;transition:transform .2s}
 .hmsw[aria-checked="true"] i{background:var(--green2)}.hmsw[aria-checked="true"] i::after{transform:translateX(20px)}
 .hmsw em{font-style:normal;min-width:30px;text-align:left}
+#updBar{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:10px;background:var(--flap);color:var(--flapfg);padding:7px 6px 7px 16px;border-radius:24px;font-weight:600;font-size:14px;box-shadow:0 0 0 1px #3a342a,0 8px 20px #0008;max-width:calc(100% - 32px);white-space:nowrap}#updBar[hidden]{display:none}@media(max-width:600px){#updBar{top:calc(66px + env(safe-area-inset-top,0px))}}#updBar .updgo{border:1px solid var(--brasslo);background:linear-gradient(180deg,var(--brasshi),var(--brass) 55%,var(--brasslo));color:#241a0c;font:inherit;font-weight:700;border-radius:18px;padding:7px 14px;cursor:pointer}#updBar .updx{background:none;border:0;color:inherit;font-size:20px;line-height:1;padding:4px 8px;cursor:pointer;opacity:.7}
 .hmver{text-align:center;color:var(--ink2);font-size:12px;padding:14px 0 6px}
 .dlg-setup .hmback{display:inline-flex;align-items:center;gap:4px}
 /* yatay telefon */
@@ -3414,8 +3415,37 @@ if(!HEADLESS&&window.FIREBASE_CONFIG&&/^https?:$/.test(location.protocol)&&'serv
   PWA.ok=true;
   window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();PWA.evt=e;drawInstall();});
   window.addEventListener('appinstalled',()=>{PWA.evt=null;drawInstall();});
-  window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{UPD.reg=r;}).catch(()=>{});});
+  let hadCtrl=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadCtrl){UPD.ready=true;updSync();}hadCtrl=true;});
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')updPoll();});
+  setInterval(updPoll,30*60*1000);
 }
+/* Güncelleme: yeni sw.js gelince (sw.js içindeki sürüm adı değişince) ana menüde "Yeni sürüm hazır" çubuğu çıkar; Ayarlar'da elle denetleme. Oyun sırasında çubuk gösterilmez, ana menüye dönünce çıkar. */
+const UPD={reg:null,ready:false,dismissed:false,last:0};
+Object.assign(I18N.tr,{upd_row:'Güncelleme',upd_check:'Denetle',upd_checking:'Denetleniyor…',upd_latest:'Güncel sürümdesin ({v})',upd_fail:'Denetlenemedi, bağlantını kontrol et',upd_ready:'Yeni sürüm hazır',upd_go:'Güncelle',upd_later:'Sonra'});
+Object.assign(I18N.en,{upd_row:'Updates',upd_check:'Check',upd_checking:'Checking…',upd_latest:"You're up to date ({v})",upd_fail:"Couldn't check. Check your connection.",upd_ready:'A new version is ready',upd_go:'Update',upd_later:'Later'});
+Object.assign(I18N.de,{upd_row:'Aktualisierung',upd_check:'Prüfen',upd_checking:'Wird geprüft…',upd_latest:'Du bist auf dem neuesten Stand ({v})',upd_fail:'Prüfung fehlgeschlagen. Verbindung prüfen.',upd_ready:'Neue Version verfügbar',upd_go:'Aktualisieren',upd_later:'Später'});
+Object.assign(I18N.es,{upd_row:'Actualización',upd_check:'Comprobar',upd_checking:'Comprobando…',upd_latest:'Tienes la última versión ({v})',upd_fail:'No se pudo comprobar. Revisa tu conexión.',upd_ready:'Nueva versión disponible',upd_go:'Actualizar',upd_later:'Luego'});
+Object.assign(I18N.it,{upd_row:'Aggiornamento',upd_check:'Controlla',upd_checking:'Controllo…',upd_latest:"Hai l'ultima versione ({v})",upd_fail:'Controllo non riuscito. Verifica la connessione.',upd_ready:'Nuova versione disponibile',upd_go:'Aggiorna',upd_later:'Dopo'});
+if(I18N.zh)Object.assign(I18N.zh,{upd_row:'更新',upd_check:'检查',upd_checking:'正在检查…',upd_latest:'已是最新版本（{v}）',upd_fail:'检查失败，请检查网络连接',upd_ready:'新版本已就绪',upd_go:'更新',upd_later:'稍后'});
+async function updReg(){if(UPD.reg)return UPD.reg;try{UPD.reg=await navigator.serviceWorker.getRegistration();}catch(e){}return UPD.reg;}
+async function updPoll(){if(!PWA.ok||Date.now()-UPD.last<10*60*1000)return;UPD.last=Date.now();const r=await updReg();if(r)try{await r.update();}catch(e){}}
+function updBar(){let b=document.getElementById('updBar');if(!b){b=document.createElement('div');b.id='updBar';b.setAttribute('role','status');b.hidden=true;b.innerHTML='<span></span><button class="updgo" data-updgo></button><button class="updx" data-updx>×</button>';document.body.appendChild(b);}return b;}
+function updSync(){if(!UPD.ready)return;const b=updBar();b.querySelector('span').textContent=T('upd_ready');b.querySelector('.updgo').textContent=T('upd_go');b.querySelector('.updx').setAttribute('aria-label',T('upd_later'));b.hidden=UPD.dismissed||!HOME.on;const k=document.querySelector('[data-hupd]');if(k)k.textContent=T('upd_go');}
+const updWait=ms=>new Promise(res=>{const t=setTimeout(res,ms);navigator.serviceWorker.addEventListener('controllerchange',()=>{clearTimeout(t);res();},{once:true});});
+async function updCheck(btn){
+  if(UPD.ready){location.reload();return;}
+  const r=await updReg();if(!r){toast(T('upd_fail'));return;}
+  btn.disabled=true;btn.textContent=T('upd_checking');
+  try{await r.update();UPD.last=Date.now();}catch(e){btn.disabled=false;btn.textContent=T('upd_check');toast(T('upd_fail'));return;}
+  if(r.installing||r.waiting||UPD.ready){await updWait(8000);location.reload();return;}
+  btn.disabled=false;btn.textContent=T('upd_check');toast(T('upd_latest',{v:APPV}));
+}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-updgo],[data-updx],[data-hupd]');if(!t)return;
+  if(t.hasAttribute('data-updgo'))location.reload();
+  else if(t.hasAttribute('data-updx')){UPD.dismissed=true;updBar().hidden=true;}
+  else updCheck(t);});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#installBtn,[data-install]');if(b){e.preventDefault();doInstall();}});
 function spdHTML(){const cur=botSpeed();return `<div class="field spdf"><label>${T('spd_lbl')}</label><div class="seg" role="radiogroup" aria-label="${T('spd_lbl')}">${['slow','normal','fast'].map(k=>`<button class="segb" role="radio" aria-checked="${k===cur}" data-spd="${k}">${T('spd_'+k)}</button>`).join('')}</div></div>`;}
 function drawSpd(){const el=document.getElementById('spdSet');if(el)el.innerHTML=spdHTML();}
@@ -3746,7 +3776,7 @@ var suppressClick=false;
 })();
 MYNAME=LS.get('ar-name')||'';
 /* ---------- ana menü, giriş ve profil ---------- */
-const APPV='1.4';
+const APPV='1.5';
 const HMI={
   gear:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8Zm8.2 4.6.1-1.2-.1-1.2 2-1.6-2-3.4-2.4.9a8 8 0 0 0-2-1.2L15.4 3h-3.9l-.4 2.5a8 8 0 0 0-2 1.2l-2.4-.9-2 3.4 2 1.6-.1 1.2.1 1.2-2 1.6 2 3.4 2.4-.9a8 8 0 0 0 2 1.2l.4 2.5h3.9l.4-2.5a8 8 0 0 0 2-1.2l2.4.9 2-3.4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>',
   user:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 20.5c.8-4 3.8-6.2 7.5-6.2s6.7 2.2 7.5 6.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
@@ -3876,6 +3906,7 @@ function vSettings(){
     <div class="hmrow col">${spdHTML()}</div>
     ${canInstall()?`<div class="hmrow"><span>${T('se_install')}</span><button class="btn primary" data-install>${T('pwa_btn')}</button></div>`:''}
     <div class="hmrow"><span>${T('pf_acct')}</span><button class="btn" data-hgo="profile">${esc(acctName())}</button></div>
+    ${PWA.ok?`<div class="hmrow"><span>${T('upd_row')}</span><button class="btn" data-hupd>${T(UPD.ready?'upd_go':'upd_check')}</button></div>`:''}
     <div class="hmver">Kondüktör ${APPV}</div></div></div>`;
 }
 const SPLASH_HTML=`<div class="hmsplash"><div class="hmemb" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><linearGradient id="hmbr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dc9c"/><stop offset=".55" stop-color="#b8913f"/><stop offset="1" stop-color="#7d5f22"/></linearGradient></defs><circle cx="60" cy="60" r="57" fill="url(#hmbr)"/><circle cx="60" cy="60" r="50" fill="#1e3a2d" stroke="#0e1f17" stroke-width="2"/><circle cx="60" cy="60" r="44" fill="none" stroke="#e6c77c" stroke-width="1" stroke-dasharray="2 4" opacity=".7"/><path d="M22 74h76M22 82h76" stroke="#e6c77c" stroke-width="2.4" stroke-linecap="round"/><path d="M28 70v16M38 70v16M48 70v16M58 70v16M68 70v16M78 70v16M88 70v16" stroke="#e6c77c" stroke-width="1.6" opacity=".55"/><g fill="#f0e4c8"><rect x="27" y="50" width="20" height="16" rx="2"/><rect x="50" y="50" width="20" height="16" rx="2"/><path d="M73 66V46h10l4 6h6v14Z"/><rect x="77" y="40" width="5" height="7" rx="1"/></g><g fill="#1e3a2d"><circle cx="32" cy="67" r="2.6"/><circle cx="42" cy="67" r="2.6"/><circle cx="55" cy="67" r="2.6"/><circle cx="65" cy="67" r="2.6"/><circle cx="79" cy="67" r="2.9"/><circle cx="89" cy="67" r="2.9"/></g><path d="M47 58h3M70 58h3" stroke="#f0e4c8" stroke-width="2"/><path d="M60 22l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.6-4.8 2.6.9-5.4-3.9-3.8 5.4-.8Z" fill="#e6c77c"/></svg></div><div class="hmsub"><div class="hmword">KONDÜKTÖR</div><div class="hmload" aria-hidden="true"><i></i></div></div></div>`;
@@ -3884,7 +3915,7 @@ function hmRender(){
   const h=hmEl();if(!h)return;const v=HMV||'home';
   h.dataset.v=v;
   h.querySelector('.hmview').innerHTML=v==='splash'?vSplash():v==='login'?vLogin():v==='profile'?vProfile():v==='settings'?vSettings():vHome();
-  SFX.sync();
+  SFX.sync();updSync();
   const ls=h.querySelector('#hmLang');if(ls)ls.onchange=e=>setLang(e.target.value);
   const nm=h.querySelector('#hmName');if(nm){const sv=()=>{const v=nm.value.trim().slice(0,18);if(v&&v!==acctName()){setAcctName(v);}};nm.onchange=sv;nm.onblur=sv;nm.onkeydown=e=>{if(e.key==='Enter')nm.blur();};}
 }
@@ -3900,7 +3931,7 @@ function homeShow(v){
   const h=hmEl();h.hidden=false;document.body.classList.add('hmon');
   hmGo(v||(ACCT?'home':'login'),true);
 }
-function homeHide(){const h=hmEl();h.hidden=true;document.body.classList.remove('hmon');HMPUSH=false;}
+function homeHide(){const h=hmEl();h.hidden=true;if(UPD.ready)updBar().hidden=true;document.body.classList.remove('hmon');HMPUSH=false;}
 window.addEventListener('popstate',()=>{if(HOME.on&&(HMV==='profile'||HMV==='settings')){HMPUSH=false;hmGo('home',true);}});
 function hmClick(e){
   const t=e.target.closest('button');if(!t||t.disabled)return;
