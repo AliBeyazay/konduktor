@@ -1,5 +1,5 @@
 /* Kondüktör çevrimdışı çalışanı: sayfa önce ağdan (güncel sürüm), ağ yoksa önbellekten; yazı tipleri ve Firebase kitaplığı önbellekten. */
-const V='konduktor-v17';
+const V='konduktor-v18';
 const CORE=['./','./index.html','./manifest.json','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png','./icons/apple-touch-icon.png','./icons/favicon-32.png'];
 const LIBS=/^https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com|www\.gstatic\.com\/firebasejs)\//;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()));});

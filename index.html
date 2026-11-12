@@ -2429,9 +2429,20 @@ function bestAnyClaim(pi,minLen,cheap){
   R.forEach(r=>{if(S.owners[r.id]!==null||r.len<minLen||!twinOK(pi,r))return;const o=payOptions(p,r);if(!o.length)return;const po=pickOpt(p,o);if(!best||r.len>best.r.len||(cheap&&r.len===best.r.len&&po.wild<best.o.wild))best={r,o:po};});
   return best;
 }
+/* son hamlede en çok puan getiren hat: hat puanı + bu hatla tamamlanan biletler (kazanılan puan + silinen ceza) */
+function lastTurnClaim(pi){
+  const p=S.players[pi],open=p.tickets.filter(t=>!connected(pi,t.a,t.b));let best=null;
+  R.forEach(r=>{if(S.owners[r.id]!==null||!twinOK(pi,r))return;const o=payOptions(p,r);if(!o.length)return;
+    let v=SCORE[r.len];
+    if(open.length){p.routes.push(r.id);open.forEach(t=>{if(connected(pi,t.a,t.b))v+=2*t.pts;});p.routes.pop();}
+    if(!best||v>best.v)best={r,v,o:pickOpt(p,o)};});
+  return best;
+}
 function botTurn(){
   const pi=S.cur,p=cp(),need=plan(pi),d=DIFF();
   if(S.drewOne)return botDraw(need,false);
+  /* son tur (başlangıç seviyesi hariç): çekilen kart artık kullanılamaz, puan getiren hat alınır */
+  if(S.turnsLeft!==null&&d!=='easy'){const a=lastTurnClaim(pi);if(a)return actClaim(a.r,a.o);}
   let best=null;
   need.forEach((f,id)=>{const r=R[id];if(S.owners[id]!==null||!twinOK(pi,r))return;const o=payOptions(p,r);if(!o.length)return;
     const sc=r.len*10+f*3;if(!best||sc>best.s)best={r,s:sc,o:pickOpt(p,o)};});
