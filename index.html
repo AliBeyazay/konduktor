@@ -223,7 +223,7 @@ details .rules{margin-top:10px}
 .rules h4{margin:0 0 6px;font-family:var(--stencil);font-weight:800;font-size:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--oxblood)}
 .rules p{margin:0}
 .rules .goal{font-family:var(--map);font-size:18px;line-height:1.35;padding:10px 12px;background:#fbf5e4;border-left:3px solid var(--oxblood);border-radius:2px}
-.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.acts3{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
 .act{display:flex;flex-direction:column;gap:5px;background:#fbf5e4;border:1px solid var(--paperedge);border-radius:4px;padding:10px}
 .act b{font-family:var(--stencil);font-weight:800;font-size:17px;letter-spacing:.04em}
 .act .ic{height:34px;display:flex;align-items:center;gap:4px}
@@ -767,6 +767,40 @@ body.mapswap #map{opacity:.25;filter:blur(1.5px) saturate(.6)}
 .lsx-tools .sfxbtn,.lsx-tools .exitbtn{grid-column:auto}
 @media (max-height:520px){.lsx-tools .exitbtn .ext{display:none}.lsx-tools .exitbtn .exi{font-size:16px}}
 @media (min-height:521px){.lsx-tools .sfxbtn,.lsx-tools .exitbtn{grid-column:1/-1}}
+/* 1.8: tur süresi, özel kurallar, açık odalar, rozetler, sıralama, tekrar izleme */
+.station{position:relative}
+.tmchip{position:absolute;right:5px;top:5px;z-index:2;min-width:34px;text-align:center;background:var(--green);color:var(--paper);border:1px solid var(--brass);border-radius:12px;padding:1px 7px;font-family:var(--display);font-weight:800;font-size:15px;line-height:1.3;font-variant-numeric:tabular-nums}
+.station:has(.tmchip:not([hidden])) #status{padding-right:44px}
+.tmchip.low{background:var(--oxblood);border-color:#fff4e2}
+.optbox{border:1px solid var(--paperedge);border-radius:6px;background:#fbf5e4;padding:8px 12px}
+.optbox summary{cursor:pointer;font-weight:700}.optbox summary small{font-weight:400;color:var(--ink2)}
+.optgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.optgrid label{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--ink2)}
+.optgrid select{background:#fff8e6;border:1px solid var(--paperedge);border-radius:4px;padding:7px;color:var(--ink);font:inherit;min-width:0;width:100%}
+.optgrid select:disabled{opacity:.75}
+.pubrow{display:flex;align-items:center;gap:10px;cursor:pointer}.pubrow input{width:20px;height:20px;flex:none;accent-color:var(--green)}
+.pubrow span{display:flex;flex-direction:column}.pubrow small{color:var(--ink2)}
+.prooms{display:flex;flex-direction:column;gap:6px}
+.proom{display:flex;align-items:center;gap:8px;background:#fbf5e4;border:1px solid var(--paperedge);border-radius:4px;padding:6px 6px 6px 12px}
+.proom .nm{flex:1;min-width:0;display:flex;flex-direction:column;overflow-wrap:anywhere}.proom small{color:var(--ink2)}
+.newach{display:flex;align-items:center;gap:8px;background:#fff8e6;border:1px solid var(--brass);border-radius:6px;padding:7px 10px;color:var(--ink)!important;font-weight:700}
+.newach svg{width:20px;height:20px;color:var(--brasslo);flex:none}
+.rpbar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:19;display:flex;align-items:center;gap:6px;background:var(--paper);border:2px solid var(--brass);border-radius:10px;padding:8px;box-shadow:0 8px 24px #0009;width:min(520px,calc(100vw - 20px));box-sizing:border-box}
+.rpbar .btn{flex:none;min-width:40px;min-height:42px;padding:0 6px;font-size:20px;line-height:1;display:grid;place-items:center}.rpbar svg{width:18px;height:18px}
+.rpbar input{flex:1 1 0;width:0;min-width:24px;accent-color:var(--oxblood)}.rpbar span{font-variant-numeric:tabular-nums;font-size:13px;flex:none;min-width:44px;text-align:center}
+body.rp .lsx-market,body.rp .lsx-hand,body.rp #hand,body.rp #lsMe{display:none!important}
+.achs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.ach{display:flex;gap:8px;align-items:flex-start;background:#fbf5e4;border:1px solid var(--paperedge);border-radius:8px;padding:8px}
+.ach svg{width:24px;height:24px;color:var(--brasslo)}.ach b{display:block;font-size:13px;line-height:1.2}.ach small{font-size:11.5px;color:var(--ink2);line-height:1.3;display:block;margin-top:2px}
+.ach.off{background:none;border-style:dashed}.ach.off svg{color:var(--ink2);opacity:.4}.ach.off b{color:var(--ink2)}
+.hist{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--paperedge)}.hist:last-child{border:0}
+.hist .nm{flex:1;min-width:0;display:flex;flex-direction:column}.hist small{color:var(--ink2)}
+.hist .btn{display:flex;align-items:center;gap:6px}.hist .btn svg{width:15px;height:15px}
+.hmprof .hmwide{grid-column:1/-1}
+.lbrow{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 6px;border-bottom:1px dashed var(--paperedge)}
+.lbrow.me{background:#fff3cf;border-radius:6px}.lbrow .ps{font-family:var(--stencil);font-weight:800;font-size:18px;color:var(--oxblood);text-align:center}
+.lbrow .nm{overflow-wrap:anywhere}.lbrow .nm small{display:block;color:var(--ink2)}.lbrow .sc{font-family:var(--stencil);font-weight:800;font-size:20px}
+.lbcard{display:flex;flex-direction:column;gap:12px}.lbcard p{margin:0;color:var(--ink2);font-size:13px}
 /* ana menü / giriş */
 .home{position:fixed;inset:0;z-index:30;color:var(--paper);overflow:hidden;font-family:var(--body);
   background:radial-gradient(120% 80% at 50% 0%,#24453a 0%,#1a3328 38%,#132219 70%,#0d1712 100%);
@@ -847,7 +881,7 @@ body.hmon{overflow:hidden}
 .hmplay b{font-family:var(--stencil);font-weight:800;font-size:30px;letter-spacing:.08em;text-transform:uppercase;line-height:1}
 .hmonl b{font-family:var(--stencil);font-weight:800;font-size:22px;letter-spacing:.06em;text-transform:uppercase;line-height:1}
 .hmplay small,.hmonl small{font-size:12.5px;opacity:.8;line-height:1.25}
-.hmtiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.hmtiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .hmtile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px 10px;border-radius:14px;background:#0000004d;border:1px solid #e6c77c33;color:var(--paper);font-size:12.5px;font-weight:600;line-height:1.15;text-align:center}
 .hmtile svg{width:26px;height:26px;color:var(--brasshi)}
 .hmtile:active{background:#0008}
@@ -969,6 +1003,7 @@ body.hmon{overflow:hidden}
     <div class="station">
       <div class="flapboard" id="flap" role="status" aria-live="polite"></div>
       <div class="hintline" id="status" data-i18n="setup_wait">Kurulum bekleniyor</div>
+      <span class="tmchip" id="timerchip" role="timer" hidden></span>
       <div class="news" id="news" hidden></div>
     </div>
     <span class="final" id="finalchip" hidden></span>
@@ -1019,6 +1054,7 @@ body.hmon{overflow:hidden}
 <div class="overlay" id="ov" hidden></div>
 <div class="busyov" id="busy" hidden role="status" aria-live="polite"><div class="bz"><div class="bztrack" aria-hidden="true"><div class="bztrain"><svg viewBox="0 0 34 20"><use href="#w-piece"/></svg><svg viewBox="0 0 34 20"><use href="#w-piece"/></svg><svg viewBox="0 0 34 20"><use href="#w-piece"/></svg></div></div><span id="busyT"></span></div></div>
 <div id="toast" hidden></div>
+<div class="rpbar" id="rpBar" hidden><button class="btn" data-rp="prev" data-i18n-aria="rp_prev">‹</button><button class="btn primary" data-rp="play" data-i18n-aria="rp_play"></button><button class="btn" data-rp="next" data-i18n-aria="rp_next">›</button><input type="range" id="rpRange" min="0" value="0" data-i18n-aria="hi_play"><span id="rpPos"></span><button class="btn" data-rp="close" data-i18n-aria="close">×</button></div>
 <button class="chatbtn" id="chatBtn" hidden data-i18n-aria="chat_h" aria-label="Sohbet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10.5H10.5L6 19.5V16H4V5.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 9.5h8M8 12.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><b id="chatBadge" hidden></b></button>
 <button class="chatpeek" id="chatPeek" hidden></button>
 <section class="chatpanel" id="chatPanel" hidden role="dialog" data-i18n-aria="chat_h" aria-label="Sohbet"><header><h2 data-i18n="chat_h">Sohbet</h2><button class="chatx" id="chatX" data-i18n-aria="close" aria-label="Kapat">×</button></header><div class="chatlist" id="chatList" role="log" aria-live="polite"></div><form class="chatform" id="chatForm"><input id="chatIn" maxlength="200" autocomplete="off" enterkeyhint="send"><button class="btn primary" type="submit" data-i18n="chat_send">Gönder</button></form></section>
@@ -1215,6 +1251,13 @@ Object.assign(I18N.de,{"hm_tag": "Verbinde die Kontinente auf Schienen", "hm_goo
 Object.assign(I18N.es,{"hm_tag": "Une los continentes en tren", "hm_google": "Iniciar sesión con Google", "hm_or": "o", "hm_guest": "Jugar como invitado", "hm_guest_note": "Las estadísticas de invitado solo se guardan en este dispositivo. Puedes pasarlas a una cuenta de Google más tarde.", "hm_guest_only": "El inicio de sesión con Google no está disponible en esta versión. Tus estadísticas se quedan en este dispositivo.", "hm_guest_name": "Invitado", "hm_google_short": "Cuenta de Google", "hm_play": "Jugar", "hm_play_sub": "Contra bots o con amigos en un mismo dispositivo", "hm_online": "Jugar en línea", "hm_online_sub": "Crea una sala, únete con un código", "hm_profile": "Perfil", "hm_how": "Cómo se juega", "hm_settings": "Ajustes", "hm_back": "Atrás", "hm_menu": "Menú principal", "pf_name": "Nombre de jugador", "pf_acct": "Cuenta", "pf_guest_acct": "Invitado · este dispositivo", "pf_google_acct": "Google · {e}", "pf_cloud": "Las estadísticas se guardan en tu cuenta", "pf_local": "Por ahora las estadísticas están en este dispositivo", "pf_link": "Vincular cuenta de Google", "pf_signout": "Cerrar sesión", "pf_stats": "Estadísticas", "st_played": "Partidas", "st_wins": "Victorias", "st_rate": "% de victorias", "st_best": "Mejor puntuación", "st_tickets": "Billetes cumplidos", "st_routes": "Rutas construidas", "st_map": "Mapa", "st_none": "Aún no has terminado ninguna partida. Tus estadísticas aparecerán aquí después de la primera.", "st_reset": "Reiniciar estadísticas", "st_reset_q": "¿Seguro? Toca otra vez para reiniciar", "se_lang": "Idioma", "se_sound": "Efectos de sonido", "se_on": "Sí", "se_off": "No", "se_install": "Añadir a la pantalla de inicio", "au_err": "No se pudo iniciar sesión. Inténtalo de nuevo.", "au_dom": "Esta dirección no está autorizada para iniciar sesión en Firebase.", "au_net": "Sin conexión. Revisa tu internet.", "au_na": "El inicio de sesión con Google no está disponible en esta versión.", "au_hi": "Bienvenido, {n}", "au_merge": "Tus estadísticas de invitado se han pasado a tu cuenta."});
 Object.assign(I18N.it,{"hm_tag": "Collega i continenti su rotaia", "hm_google": "Accedi con Google", "hm_or": "oppure", "hm_guest": "Gioca come ospite", "hm_guest_note": "Le statistiche da ospite restano solo su questo dispositivo. Puoi trasferirle in un account Google in seguito.", "hm_guest_only": "L'accesso con Google non è disponibile in questa versione. Le statistiche restano su questo dispositivo.", "hm_guest_name": "Ospite", "hm_google_short": "Account Google", "hm_play": "Gioca", "hm_play_sub": "Contro i bot o con amici sullo stesso dispositivo", "hm_online": "Gioca online", "hm_online_sub": "Crea una stanza, entra con un codice", "hm_profile": "Profilo", "hm_how": "Come si gioca", "hm_settings": "Impostazioni", "hm_back": "Indietro", "hm_menu": "Menu principale", "pf_name": "Nome giocatore", "pf_acct": "Account", "pf_guest_acct": "Ospite · questo dispositivo", "pf_google_acct": "Google · {e}", "pf_cloud": "Le statistiche vengono salvate nell'account", "pf_local": "Per ora le statistiche sono su questo dispositivo", "pf_link": "Collega account Google", "pf_signout": "Esci", "pf_stats": "Statistiche", "st_played": "Partite", "st_wins": "Vittorie", "st_rate": "% vittorie", "st_best": "Punteggio migliore", "st_tickets": "Biglietti completati", "st_routes": "Tratte costruite", "st_map": "Mappa", "st_none": "Nessuna partita conclusa. Le statistiche compariranno qui dopo la prima.", "st_reset": "Azzera statistiche", "st_reset_q": "Sicuro? Tocca di nuovo per azzerare", "se_lang": "Lingua", "se_sound": "Effetti sonori", "se_on": "Sì", "se_off": "No", "se_install": "Aggiungi alla schermata Home", "au_err": "Accesso non riuscito. Riprova.", "au_dom": "Questo indirizzo non è autorizzato per l'accesso in Firebase.", "au_net": "Nessuna connessione. Controlla internet.", "au_na": "L'accesso con Google non è disponibile in questa versione.", "au_hi": "Benvenuto, {n}", "au_merge": "Le statistiche da ospite sono state trasferite nell'account."});
 Object.assign(I18N.zh,{"hm_tag": "用铁路连接各大洲", "hm_google": "使用 Google 登录", "hm_or": "或", "hm_guest": "以游客身份游玩", "hm_guest_note": "游客统计数据仅保存在本设备上，之后可以转入 Google 账号。", "hm_guest_only": "此版本不支持 Google 登录，统计数据保存在本设备上。", "hm_guest_name": "游客", "hm_google_short": "Google 账号", "hm_play": "开始游戏", "hm_play_sub": "对战机器人，或与朋友同机游玩", "hm_online": "在线游戏", "hm_online_sub": "创建房间，凭代码加入", "hm_profile": "个人资料", "hm_how": "游戏规则", "hm_settings": "设置", "hm_back": "返回", "hm_menu": "主菜单", "pf_name": "玩家名称", "pf_acct": "账号", "pf_guest_acct": "游客 · 本设备", "pf_google_acct": "Google · {e}", "pf_cloud": "统计数据已保存到账号", "pf_local": "统计数据暂存于本设备", "pf_link": "关联 Google 账号", "pf_signout": "退出登录", "pf_stats": "统计", "st_played": "局数", "st_wins": "胜场", "st_rate": "胜率", "st_best": "最高分", "st_tickets": "完成车票", "st_routes": "修建线路", "st_map": "地图", "st_none": "还没有完成的对局。完成第一局后，统计数据会显示在这里。", "st_reset": "重置统计", "st_reset_q": "确定吗？再点一次即可重置", "se_lang": "语言", "se_sound": "音效", "se_on": "开", "se_off": "关", "se_install": "添加到主屏幕", "au_err": "登录失败，请重试。", "au_dom": "此网址尚未在 Firebase 中获得登录授权。", "au_net": "无网络连接，请检查网络。", "au_na": "此版本不支持 Google 登录。", "au_hi": "欢迎，{n}", "au_merge": "游客统计数据已转入你的账号。"});
+/* 1.8: özel kurallar, açık odalar, sıralama, rozetler, tekrar izleme */
+Object.assign(I18N.tr,{"diff_expert":"Uzman","diff_help":"Başlangıç öğrenmek için rahattır. Zor seviyede botlar biletlerine en kısa yoldan gider ve hata yapmaz. Uzman, bilet ve hat seçimini baştan planlar; en güçlü rakiptir.","op_h":"Özel kurallar","op_std":"Standart","op_timer":"Tur süresi","op_none":"Süresiz","op_sec":"{n} sn","op_len":"Oyun uzunluğu","op_len_short":"Kısa (az vagon)","op_len_normal":"Normal","op_len_long":"Uzun (çok vagon)","op_tk":"Başlangıç bileti","op_tkn":"{n} bilet","op_twin":"Çift hatlar","op_twin_auto":"4+ oyuncuda açık","op_twin_on":"Her zaman açık","op_twin_off":"Kapalı","t_timeout":"Süren doldu, hamle otomatik yapıldı","lg_timeout":"{n}: süre doldu","pub_lbl":"Herkese açık oda","pub_sub":"Açık odalar listesinde adın ve oda kodu görünür, isteyen katılabilir.","pr_h":"Açık odalar","pr_none":"Şu an açık oda yok. Hızlı eşleş, senin için bir tane kurar.","pr_quick":"Hızlı eşleş","pr_refresh":"Yenile","pr_err":"Açık oda listesi şu an kullanılamıyor. Oda koduyla oynayabilirsin.","lb_h":"Sıralama","lb_week":"Bu hafta","lb_all":"Derece","lb_none":"Henüz kimse yok. İlk sen ol!","lb_err":"Sıralama şu an kullanılamıyor.","lb_info":"En az iki insanın oynadığı çevrimiçi oyunlar sayılır. Haftalık: her oyun 1, galibiyet 3 puan. Derece 1000’den başlar, güçlü rakibi yenmek daha çok kazandırır.","lb_join_p":"Katılırsan oyuncu adın ve puanın herkese görünür.","lb_join":"Sıralamaya katıl","lb_leave":"Sıralamadan çık","lb_new":"Derecen: {a} → {b}","lb_gw":"{g} oyun · {w} galibiyet","hi_h":"Son maçlar","hi_none":"Bitirdiğin oyunlar burada görünür; hamle hamle tekrar izleyebilirsin.","hi_play":"Tekrar izle","hi_rank":"{r}/{n}. sıra · {p} puan","rp_prev":"Önceki hamle","rp_next":"Sonraki hamle","rp_play":"Oynat / duraklat","nt_row":"Sıra bildirimi","nt_note":"Çevrimiçi oyunda başka uygulamadayken sıra sana gelince haber verir. Oyun arka planda açık kalmalı.","nt_body":"Sıra sende! Oda {c}","nt_denied":"Bildirimlere tarayıcı ayarlarından izin vermelisin","ac_h":"Rozetler","ac_new":"Yeni rozet: {a}","ac_first":"İlk Sefer","ac_first_d":"Bir oyunu bitir","ac_win":"Birinci Sınıf","ac_win_d":"Bir oyun kazan","ac_win10":"Başmakinist","ac_win10_d":"10 oyun kazan","ac_streak":"Rötarsız","ac_streak_d":"Üst üste 3 oyun kazan","ac_world":"Dünya Fatihi","ac_world_d":"Altı haritanın hepsinde kazan","ac_tour":"Gezgin","ac_tour_d":"Altı haritanın hepsinde oyna","ac_expert":"Ustayı Yenen","ac_expert_d":"Uzman seviyede kazan","ac_score":"Üç Haneli","ac_score_d":"Bir oyunda 100 puana ulaş","ac_perfect":"Kusursuz Tarife","ac_perfect_d":"En az 4 bileti eksiksiz tamamlayıp kazan","ac_nowild":"Lokomotifsiz Zafer","ac_nowild_d":"Hiç joker harcamadan kazan","ac_chain":"Kesintisiz İmparatorluk","ac_chain_d":"10+ hattın hepsi tek ağda birleşsin","ac_six":"Uzun Yol","ac_six_d":"Bir oyunda 6 vagonluk 3 hat kur","ac_online":"Arkadaş Canlısı","ac_online_d":"Çevrimiçi bir oyun kazan"});
+Object.assign(I18N.en,{"diff_expert":"Expert","diff_help":"Beginner is relaxed, for learning. On Hard the bots take the shortest path to their tickets and make no mistakes. Expert plans tickets and routes ahead and is the strongest opponent.","op_h":"Custom rules","op_std":"Standard","op_timer":"Turn timer","op_none":"No limit","op_sec":"{n} s","op_len":"Game length","op_len_short":"Short (fewer wagons)","op_len_normal":"Normal","op_len_long":"Long (more wagons)","op_tk":"Starting tickets","op_tkn":"{n} tickets","op_twin":"Double routes","op_twin_auto":"Open with 4+ players","op_twin_on":"Always open","op_twin_off":"Closed","t_timeout":"Time is up, your move was made automatically","lg_timeout":"{n}: time is up","pub_lbl":"Public room","pub_sub":"Your name and the room code appear in the public list and anyone can join.","pr_h":"Public rooms","pr_none":"No public rooms right now. Quick match will create one for you.","pr_quick":"Quick match","pr_refresh":"Refresh","pr_err":"The public room list is unavailable right now. You can still play with a room code.","lb_h":"Leaderboard","lb_week":"This week","lb_all":"Rating","lb_none":"Nobody here yet. Be the first!","lb_err":"The leaderboard is unavailable right now.","lb_info":"Counts online games with at least two people. Weekly: 1 point per game, 3 per win. Rating starts at 1000; beating stronger players earns more.","lb_join_p":"If you join, your player name and score are visible to everyone.","lb_join":"Join the leaderboard","lb_leave":"Leave the leaderboard","lb_new":"Your rating: {a} → {b}","lb_gw":"{g} games · {w} wins","hi_h":"Recent games","hi_none":"Finished games appear here; you can replay them move by move.","hi_play":"Replay","hi_rank":"{r} of {n} · {p} points","rp_prev":"Previous move","rp_next":"Next move","rp_play":"Play / pause","nt_row":"Turn notification","nt_note":"Tells you when it is your turn online while you are in another app. The game must stay open in the background.","nt_body":"Your turn! Room {c}","nt_denied":"Allow notifications in your browser settings","ac_h":"Badges","ac_new":"New badge: {a}","ac_first":"First Journey","ac_first_d":"Finish a game","ac_win":"First Class","ac_win_d":"Win a game","ac_win10":"Chief Engineer","ac_win10_d":"Win 10 games","ac_streak":"Right on Time","ac_streak_d":"Win 3 games in a row","ac_world":"World Conqueror","ac_world_d":"Win on all six maps","ac_tour":"Globetrotter","ac_tour_d":"Play on all six maps","ac_expert":"Master Beater","ac_expert_d":"Win against Expert bots","ac_score":"Triple Digits","ac_score_d":"Score 100 points in a game","ac_perfect":"Perfect Timetable","ac_perfect_d":"Win with 4+ tickets and none failed","ac_nowild":"No Locomotives","ac_nowild_d":"Win without spending a locomotive","ac_chain":"Unbroken Empire","ac_chain_d":"Build 10+ routes in one connected network","ac_six":"Long Haul","ac_six_d":"Build three 6-wagon routes in a game","ac_online":"Good Company","ac_online_d":"Win an online game"});
+Object.assign(I18N.de,{"diff_expert":"Experte","diff_help":"Anfänger ist entspannt zum Lernen. Auf Schwer nehmen die Bots den kürzesten Weg zu ihren Tickets und machen keine Fehler. Experte plant Tickets und Strecken voraus und ist der stärkste Gegner.","op_h":"Eigene Regeln","op_std":"Standard","op_timer":"Zugzeit","op_none":"Ohne Limit","op_sec":"{n} s","op_len":"Spiellänge","op_len_short":"Kurz (weniger Waggons)","op_len_normal":"Normal","op_len_long":"Lang (mehr Waggons)","op_tk":"Starttickets","op_tkn":"{n} Tickets","op_twin":"Doppelstrecken","op_twin_auto":"Ab 4 Spielern offen","op_twin_on":"Immer offen","op_twin_off":"Geschlossen","t_timeout":"Zeit abgelaufen, Zug wurde automatisch gemacht","lg_timeout":"{n}: Zeit abgelaufen","pub_lbl":"Öffentlicher Raum","pub_sub":"Dein Name und der Raumcode erscheinen in der öffentlichen Liste, jeder kann beitreten.","pr_h":"Öffentliche Räume","pr_none":"Gerade keine öffentlichen Räume. Schnellsuche erstellt einen für dich.","pr_quick":"Schnellsuche","pr_refresh":"Aktualisieren","pr_err":"Die Raumliste ist gerade nicht verfügbar. Mit Raumcode kannst du trotzdem spielen.","lb_h":"Rangliste","lb_week":"Diese Woche","lb_all":"Wertung","lb_none":"Noch niemand hier. Sei die erste Person!","lb_err":"Die Rangliste ist gerade nicht verfügbar.","lb_info":"Es zählen Online-Spiele mit mindestens zwei Menschen. Woche: 1 Punkt pro Spiel, 3 pro Sieg. Die Wertung startet bei 1000; Siege gegen Stärkere bringen mehr.","lb_join_p":"Wenn du mitmachst, sind dein Spielername und deine Punkte für alle sichtbar.","lb_join":"Mitmachen","lb_leave":"Rangliste verlassen","lb_new":"Deine Wertung: {a} → {b}","lb_gw":"{g} Spiele · {w} Siege","hi_h":"Letzte Spiele","hi_none":"Beendete Spiele erscheinen hier; du kannst sie Zug für Zug ansehen.","hi_play":"Wiederholung","hi_rank":"Platz {r} von {n} · {p} Punkte","rp_prev":"Vorheriger Zug","rp_next":"Nächster Zug","rp_play":"Abspielen / Pause","nt_row":"Zug-Benachrichtigung","nt_note":"Meldet online deinen Zug, während du in einer anderen App bist. Das Spiel muss im Hintergrund offen bleiben.","nt_body":"Du bist dran! Raum {c}","nt_denied":"Erlaube Benachrichtigungen in den Browser-Einstellungen","ac_h":"Abzeichen","ac_new":"Neues Abzeichen: {a}","ac_first":"Erste Fahrt","ac_first_d":"Beende ein Spiel","ac_win":"Erste Klasse","ac_win_d":"Gewinne ein Spiel","ac_win10":"Oberlokführer","ac_win10_d":"Gewinne 10 Spiele","ac_streak":"Ohne Verspätung","ac_streak_d":"Gewinne 3 Spiele in Folge","ac_world":"Welteroberung","ac_world_d":"Gewinne auf allen sechs Karten","ac_tour":"Weltreise","ac_tour_d":"Spiele auf allen sechs Karten","ac_expert":"Meisterlich","ac_expert_d":"Gewinne gegen Experten-Bots","ac_score":"Dreistellig","ac_score_d":"Erreiche 100 Punkte in einem Spiel","ac_perfect":"Perfekter Fahrplan","ac_perfect_d":"Gewinne mit 4+ Tickets, alle erfüllt","ac_nowild":"Ohne Lokomotive","ac_nowild_d":"Gewinne ohne eine Lokomotive auszugeben","ac_chain":"Lückenloses Reich","ac_chain_d":"Baue 10+ Strecken in einem Netz","ac_six":"Langstrecke","ac_six_d":"Baue drei 6er-Strecken in einem Spiel","ac_online":"Gute Gesellschaft","ac_online_d":"Gewinne ein Online-Spiel"});
+Object.assign(I18N.es,{"diff_expert":"Experto","diff_help":"Principiante es tranquilo, para aprender. En Difícil los bots van por el camino más corto y no cometen errores. Experto planifica billetes y rutas de antemano y es el rival más fuerte.","op_h":"Reglas propias","op_std":"Estándar","op_timer":"Tiempo por turno","op_none":"Sin límite","op_sec":"{n} s","op_len":"Duración","op_len_short":"Corta (menos vagones)","op_len_normal":"Normal","op_len_long":"Larga (más vagones)","op_tk":"Billetes iniciales","op_tkn":"{n} billetes","op_twin":"Rutas dobles","op_twin_auto":"Abiertas con 4+","op_twin_on":"Siempre abiertas","op_twin_off":"Cerradas","t_timeout":"Se acabó el tiempo, la jugada fue automática","lg_timeout":"{n}: tiempo agotado","pub_lbl":"Sala pública","pub_sub":"Tu nombre y el código aparecen en la lista pública y cualquiera puede entrar.","pr_h":"Salas públicas","pr_none":"No hay salas públicas ahora. Partida rápida creará una para ti.","pr_quick":"Partida rápida","pr_refresh":"Actualizar","pr_err":"La lista de salas no está disponible ahora. Puedes jugar con un código.","lb_h":"Clasificación","lb_week":"Esta semana","lb_all":"Puntuación","lb_none":"Aún no hay nadie. ¡Estrena la lista!","lb_err":"La clasificación no está disponible ahora.","lb_info":"Cuentan las partidas en línea con al menos dos personas. Semana: 1 punto por partida, 3 por victoria. La puntuación empieza en 1000; ganar a rivales fuertes da más.","lb_join_p":"Si participas, tu nombre de jugador y tus puntos serán visibles para todos.","lb_join":"Participar","lb_leave":"Salir de la clasificación","lb_new":"Tu puntuación: {a} → {b}","lb_gw":"{g} partidas · {w} victorias","hi_h":"Últimas partidas","hi_none":"Aquí aparecen las partidas terminadas; puedes verlas jugada a jugada.","hi_play":"Ver repetición","hi_rank":"{r}.º de {n} · {p} puntos","rp_prev":"Jugada anterior","rp_next":"Jugada siguiente","rp_play":"Reproducir / pausa","nt_row":"Aviso de turno","nt_note":"Te avisa en línea cuando es tu turno y estás en otra app. El juego debe seguir abierto en segundo plano.","nt_body":"¡Es tu turno! Sala {c}","nt_denied":"Permite las notificaciones en los ajustes del navegador","ac_h":"Insignias","ac_new":"Nueva insignia: {a}","ac_first":"Primer viaje","ac_first_d":"Termina una partida","ac_win":"Primera clase","ac_win_d":"Gana una partida","ac_win10":"Maquinista jefe","ac_win10_d":"Gana 10 partidas","ac_streak":"Sin retrasos","ac_streak_d":"Gana 3 partidas seguidas","ac_world":"Conquista mundial","ac_world_d":"Gana en los seis mapas","ac_tour":"Trotamundos","ac_tour_d":"Juega en los seis mapas","ac_expert":"Vence al maestro","ac_expert_d":"Gana contra bots Experto","ac_score":"Tres cifras","ac_score_d":"Llega a 100 puntos en una partida","ac_perfect":"Horario perfecto","ac_perfect_d":"Gana con 4+ billetes sin fallar ninguno","ac_nowild":"Sin locomotoras","ac_nowild_d":"Gana sin gastar locomotoras","ac_chain":"Imperio sin cortes","ac_chain_d":"Une 10+ rutas en una sola red","ac_six":"Largo recorrido","ac_six_d":"Construye tres rutas de 6 en una partida","ac_online":"Buena compañía","ac_online_d":"Gana una partida en línea"});
+Object.assign(I18N.it,{"diff_expert":"Esperto","diff_help":"Principiante è rilassato, per imparare. A Difficile i bot seguono il percorso più breve e non sbagliano. Esperto pianifica biglietti e tratte in anticipo ed è l’avversario più forte.","op_h":"Regole personalizzate","op_std":"Standard","op_timer":"Tempo per turno","op_none":"Senza limite","op_sec":"{n} s","op_len":"Durata","op_len_short":"Breve (meno vagoni)","op_len_normal":"Normale","op_len_long":"Lunga (più vagoni)","op_tk":"Biglietti iniziali","op_tkn":"{n} biglietti","op_twin":"Tratte doppie","op_twin_auto":"Aperte con 4+","op_twin_on":"Sempre aperte","op_twin_off":"Chiuse","t_timeout":"Tempo scaduto, mossa automatica","lg_timeout":"{n}: tempo scaduto","pub_lbl":"Stanza pubblica","pub_sub":"Il tuo nome e il codice compaiono nella lista pubblica e chiunque può entrare.","pr_h":"Stanze pubbliche","pr_none":"Nessuna stanza pubblica ora. Partita rapida ne crea una per te.","pr_quick":"Partita rapida","pr_refresh":"Aggiorna","pr_err":"La lista delle stanze non è disponibile ora. Puoi giocare con un codice.","lb_h":"Classifica","lb_week":"Questa settimana","lb_all":"Punteggio","lb_none":"Ancora nessuno. Apri tu la classifica!","lb_err":"La classifica non è disponibile ora.","lb_info":"Contano le partite online con almeno due persone. Settimana: 1 punto a partita, 3 a vittoria. Il punteggio parte da 1000; battere avversari forti vale di più.","lb_join_p":"Se partecipi, il tuo nome e il tuo punteggio saranno visibili a tutti.","lb_join":"Partecipa","lb_leave":"Lascia la classifica","lb_new":"Il tuo punteggio: {a} → {b}","lb_gw":"{g} partite · {w} vittorie","hi_h":"Ultime partite","hi_none":"Qui compaiono le partite finite; puoi rivederle mossa per mossa.","hi_play":"Rivedi","hi_rank":"{r}° su {n} · {p} punti","rp_prev":"Mossa precedente","rp_next":"Mossa successiva","rp_play":"Riproduci / pausa","nt_row":"Avviso di turno","nt_note":"Ti avvisa online quando tocca a te mentre sei in un’altra app. Il gioco deve restare aperto in background.","nt_body":"Tocca a te! Stanza {c}","nt_denied":"Consenti le notifiche nelle impostazioni del browser","ac_h":"Medaglie","ac_new":"Nuova medaglia: {a}","ac_first":"Primo viaggio","ac_first_d":"Finisci una partita","ac_win":"Prima classe","ac_win_d":"Vinci una partita","ac_win10":"Capomacchinista","ac_win10_d":"Vinci 10 partite","ac_streak":"In perfetto orario","ac_streak_d":"Vinci 3 partite di fila","ac_world":"Conquista del mondo","ac_world_d":"Vinci su tutte e sei le mappe","ac_tour":"Giramondo","ac_tour_d":"Gioca su tutte e sei le mappe","ac_expert":"Batti il maestro","ac_expert_d":"Vinci contro bot Esperto","ac_score":"Tre cifre","ac_score_d":"Fai 100 punti in una partita","ac_perfect":"Orario perfetto","ac_perfect_d":"Vinci con 4+ biglietti, tutti completati","ac_nowild":"Senza locomotive","ac_nowild_d":"Vinci senza usare locomotive","ac_chain":"Impero ininterrotto","ac_chain_d":"Unisci 10+ tratte in un’unica rete","ac_six":"Lunga percorrenza","ac_six_d":"Costruisci tre tratte da 6 in una partita","ac_online":"Buona compagnia","ac_online_d":"Vinci una partita online"});
+Object.assign(I18N.zh,{"diff_expert":"专家","diff_help":"入门适合学习。困难级电脑会走最短路线且不犯错。专家会提前规划车票与线路，是最强的对手。","op_h":"自定义规则","op_std":"标准","op_timer":"回合时限","op_none":"不限时","op_sec":"{n} 秒","op_len":"游戏长度","op_len_short":"短（车厢较少）","op_len_normal":"普通","op_len_long":"长（车厢较多）","op_tk":"起始车票","op_tkn":"{n} 张车票","op_twin":"双线","op_twin_auto":"4 人以上开放","op_twin_on":"始终开放","op_twin_off":"关闭","t_timeout":"时间到，已自动行动","lg_timeout":"{n}：时间到","pub_lbl":"公开房间","pub_sub":"你的名字和房间代码会出现在公开列表中，任何人都可加入。","pr_h":"公开房间","pr_none":"目前没有公开房间。快速匹配会为你创建一个。","pr_quick":"快速匹配","pr_refresh":"刷新","pr_err":"公开房间列表暂不可用。你仍可用房间代码游玩。","lb_h":"排行榜","lb_week":"本周","lb_all":"等级分","lb_none":"还没有人。来当第一个吧！","lb_err":"排行榜暂不可用。","lb_info":"统计至少两名真人的在线对局。每周：每局 1 分，获胜 3 分。等级分从 1000 开始，击败强手得分更多。","lb_join_p":"加入后，你的玩家名和分数将对所有人可见。","lb_join":"加入排行榜","lb_leave":"退出排行榜","lb_new":"你的等级分：{a} → {b}","lb_gw":"{g} 局 · {w} 胜","hi_h":"最近对局","hi_none":"完成的对局会显示在这里，可逐步回放。","hi_play":"回放","hi_rank":"第 {r}/{n} 名 · {p} 分","rp_prev":"上一步","rp_next":"下一步","rp_play":"播放 / 暂停","nt_row":"回合通知","nt_note":"在线游戏时，若你在其他应用中，轮到你时会提醒。游戏需在后台保持打开。","nt_body":"轮到你了！房间 {c}","nt_denied":"请在浏览器设置中允许通知","ac_h":"徽章","ac_new":"新徽章：{a}","ac_first":"首次旅程","ac_first_d":"完成一局游戏","ac_win":"头等车厢","ac_win_d":"赢得一局","ac_win10":"总司机","ac_win10_d":"赢得 10 局","ac_streak":"准点列车","ac_streak_d":"连胜 3 局","ac_world":"世界征服者","ac_world_d":"在全部六张地图上获胜","ac_tour":"环球旅行家","ac_tour_d":"在全部六张地图上游玩","ac_expert":"击败大师","ac_expert_d":"战胜专家电脑","ac_score":"三位数","ac_score_d":"单局达到 100 分","ac_perfect":"完美时刻表","ac_perfect_d":"完成至少 4 张车票且无失败并获胜","ac_nowild":"无机车胜利","ac_nowild_d":"不使用机车牌获胜","ac_chain":"不间断帝国","ac_chain_d":"10 条以上线路连成一个网络","ac_six":"长途运输","ac_six_d":"单局建造三条 6 节线路","ac_online":"良伴","ac_online_d":"赢得一局在线游戏"});
 function T(k,p){let s=I18N[LANG]&&I18N[LANG][k];if(s==null&&LANG!=='tr')s=I18N.en[k];if(s==null)s=I18N.tr[k];if(s==null)return k;if(p)s=s.replace(/\{(\w+)\}/g,(m,x)=>p[x]!=null?p[x]:m);return s;}
 const cn=c=>T('c_'+c);
 const cname=id=>(CITYN[LANG]&&CITYN[LANG][id])||(LANG!=='tr'&&CITYN.en&&CITYN.en[id])||CITY[id][0];
@@ -1231,6 +1274,10 @@ const firstFree=seats=>PCOL.find(h=>!seats.some(s=>s.color===h));
 const SCORE={1:1,2:2,3:4,4:7,5:10,6:15};
 const WAGONS=40;
 /* 5 kişiden kalabalık oyunlarda harita dolmasın diye vagon sayısı oyuncu sayısıyla orantılı azalır */
+const OPT0={timer:0,len:'normal',tk:3,twin:'auto'};
+/* özel oda kuralları: bilinmeyen değerler varsayılana döner (başkasının yazdığı veriye güvenilmez) */
+function normOpts(o){o=o||{};return {timer:[0,30,60,90].includes(+o.timer)?+o.timer:0,len:['short','normal','long'].includes(o.len)?o.len:'normal',tk:[2,3,4,5].includes(+o.tk)?+o.tk:3,twin:['auto','on','off'].includes(o.twin)?o.twin:'auto'};}
+const LENK={short:0.6,normal:1,long:1.25};
 function wagonsFor(n){const m=MAPS[MAP_ID],b=(m&&m.wagons)||WAGONS;return n>5?Math.round(b*(m&&m.softScale?Math.sqrt(5/n):5/n)):b;}
 const DELAY=HEADLESS?0:750;
 const BOTSPD={slow:1700,normal:900,fast:280};
@@ -1282,7 +1329,7 @@ function buildNet(city,rdef){
 /* S: oyunun tüm durumu. Düz JSON; online modda olduğu gibi paylaşılır. */
 let S=null;
 /* yalnızca bu cihaza ait */
-let MODE='local',ME=null,MYNAME='',ROOM=null,DB=null,USER=null,NET=null,unsub=null,botTimer=null,roomMeta=null,canWrite=null,netReady=false;
+let MODE='local',ME=null,MYNAME='',ROOM=null,FBA=false,NET=null,unsub=null,botTimer=null,roomMeta=null,canWrite=null,netReady=false;
 
 const cp=()=>S.players[S.cur];
 const rid=()=>Math.random().toString(36).slice(2,10);
@@ -1297,9 +1344,11 @@ function twinOK(pi,r){
   const o=S.owners[r.twin];
   if(o===null)return true;
   if(o===pi)return false;
-  return S.players.length>=4;
+  return twinOpen();
 }
-function dijkstra(pi,a,b,free){
+/* çift hattın ikincisi başka oyuncuya açık mı: varsayılan 4+ oyuncuda açık, oda kuralıyla değişebilir */
+function twinOpen(){const k=S.opts&&S.opts.twin;return k==='on'?true:k==='off'?false:S.players.length>=4;}
+function dijkstra(pi,a,b,free,wf){
   const dist={},prev={},done={};
   for(const k in C)dist[k]=Infinity;
   dist[a]=0;
@@ -1313,7 +1362,7 @@ function dijkstra(pi,a,b,free){
       let w;
       if(free)w=r.len;
       else if(S.owners[r.id]===pi)w=0;
-      else if(S.owners[r.id]===null&&twinOK(pi,r))w=r.len;
+      else if(S.owners[r.id]===null&&twinOK(pi,r))w=wf?wf(r):r.len;
       else continue;
       const v=r.a===u?r.b:r.a;
       if(dist[u]+w<dist[v]){dist[v]=dist[u]+w;prev[v]=r;}
@@ -2324,14 +2373,15 @@ function commit(){
   render();schedule();
 }
 
-function newGame(cfg,hostUid,diff,map){
+function newGame(cfg,hostUid,diff,map,opts){
   if(typeof window!=='undefined')window.EXITED=false;
   useMap(map||MAP_ID||'eu');
+  const op=normOpts(opts),wag=Math.round(wagonsFor(cfg.length)*LENK[op.len]);
   const deck=[];COLORS.forEach(c=>{for(let i=0;i<12;i++)deck.push(c);});for(let i=0;i<14;i++)deck.push('wild');
   S={gid:rid(),map:MAP_ID,hostUid:hostUid||null,rev:0,sig:'',
-     players:(()=>{const cols=pickColors(cfg);return cfg.map((c,i)=>({name:c.name,isBot:!!c.isBot,uid:c.uid||null,color:cols[i],hand:emptyHand(),tickets:[],wagons:wagonsFor(cfg.length),score:0,routes:[]}));})(),
+     players:(()=>{const cols=pickColors(cfg);return cfg.map((c,i)=>({name:c.name,isBot:!!c.isBot,uid:c.uid||null,color:cols[i],hand:emptyHand(),tickets:[],wagons:wag,score:0,routes:[],...(c.isBot&&DIFFS.includes(c.diff)?{diff:c.diff}:{}),...(c.elo?{elo:c.elo}:{})}));})(),
      owners:R.map(()=>null),deck:shuffle(deck),discard:[],market:[null,null,null,null,null],tickets:shuffle(TICKETS.filter(t=>!t.long).map(t=>({...t}))),longs:shuffle(TICKETS.filter(t=>t.long).map(t=>({...t}))),
-     cur:0,drewOne:false,turnsLeft:null,phase:'setup',setupI:0,log:[],passes:0,over:false,turnNo:1,pending:null,result:null,lastClaim:null,fx:[],fxSeq:0,diff:['easy','medium','hard'].includes(diff)?diff:'medium'};
+     cur:0,drewOne:false,turnsLeft:null,phase:'setup',setupI:0,log:[],passes:0,over:false,turnNo:1,pending:null,result:null,lastClaim:null,fx:[],fxSeq:0,diff:DIFFS.includes(diff)?diff:'medium',opts:op,hist:[]};
   S.players.forEach(p=>{for(let i=0;i<4;i++)p.hand[drawCard()]++;});
   refill();
   nextSetup();
@@ -2339,7 +2389,7 @@ function newGame(cfg,hostUid,diff,map){
 function nextSetup(){
   while(S.setupI<S.players.length){
     S.cur=S.setupI;
-    const p=cp(),offer=S.tickets.splice(-3);if(S.longs&&S.longs.length)offer.push(S.longs.pop());
+    const p=cp(),offer=S.tickets.splice(-((S.opts&&S.opts.tk)||3));if(S.longs&&S.longs.length)offer.push(S.longs.pop());
     if(p.isBot){botKeepTickets(S.cur,offer,2);S.setupI++;continue;}
     S.pending={pi:S.cur,offer,min:2,kind:'setup',nonce:rid()};
     return commit();
@@ -2385,9 +2435,10 @@ function payOptions(p,r){
 function actClaim(r,o){
   const p=cp(),pi=S.cur;
   if(o.c){p.hand[o.c]-=o.use;for(let i=0;i<o.use;i++)S.discard.push(o.c);}
-  p.hand.wild-=o.wild;for(let i=0;i<o.wild;i++)S.discard.push('wild');
+  p.hand.wild-=o.wild;if(o.wild)p.jk=(p.jk||0)+o.wild;for(let i=0;i<o.wild;i++)S.discard.push('wild');
   const before=p.tickets.filter(t=>connected(pi,t.a,t.b)).length;
   S.owners[r.id]=pi;S.lastClaim=r.id;fx({t:'claim',pi,rid:r.id});p.wagons-=r.len;p.score+=SCORE[r.len];p.routes.push(r.id);S.passes=0;
+  if(S.hist)S.hist.push(pi*10000+r.id); // tekrar izleme için sıra: oyuncu ve hat tek sayıda
   log('lg_claim',{n:p.name,r:r.id,p:SCORE[r.len]});
   if(isMine(p)&&p.tickets.filter(t=>connected(pi,t.a,t.b)).length>before)toast(T('t_ticket_done'));
   endTurn();
@@ -2433,10 +2484,12 @@ function plan(pi){
   return need;
 }
 function planCost(pi){let s=0;plan(pi).forEach((f,id)=>s+=R[id].len);return s;}
+const DIFFS=['easy','medium','hard','expert'];
 const DIFF=()=>{const q=S&&S.players[S.cur];return (q&&q.diff)||(S&&S.diff)||'medium';};
 var LONGK=0.5;
 function botKeepTickets(pi,offer,min){
   const p=S.players[pi],d=DIFF();
+  if(d==='expert')return expertTickets(pi,offer,min);
   if(d==='easy'){keepTickets(pi,offer,shuffle(offer.slice()).slice(0,min));return;}
   const pc=planCost(pi);
   const sc=offer.map(t=>{const x=dijkstra(pi,t.a,t.b);return {t,c:x?x.cost:99};});
@@ -2466,6 +2519,7 @@ function lastTurnClaim(pi){
   return best;
 }
 function botTurn(){
+  if(DIFF()==='expert')return expertTurn();
   const pi=S.cur,p=cp(),need=plan(pi),d=DIFF();
   if(S.drewOne)return botDraw(need,false);
   /* son tur (başlangıç seviyesi hariç): çekilen kart artık kullanılamaz, puan getiren hat alınır */
@@ -2494,6 +2548,65 @@ function botTurn(){
     return actPass();
   }
   botDraw(need,true);
+}
+/* ---- uzman bot: yalnız herkesin gördüğü bilgiyi (hatlar, vagonlar, açık kartlar) ve kendi elini kullanır ---- */
+/* oyunun bitmesine kalan yaklaşık tur: en az vagonu kalan rakibe göre */
+function turnsToEnd(pi){if(S.turnsLeft!==null)return Math.ceil(S.turnsLeft/S.players.length);return Math.max(1,Math.min(...S.players.map(q=>q.wagons))-2)/1.6;}
+/* bilet seçimi: alt kümenin ortak yol uzunluğu (ortak hatlar bir kez sayılır) ile puanını karşılaştır */
+function expertTickets(pi,offer,min){
+  const p=S.players[pi],old=p.tickets.filter(t=>!connected(pi,t.a,t.b)),cap=p.wagons*0.75;
+  const cost=set=>{const add=[];let s=0;[...old,...set].sort((a,b)=>b.pts-a.pts).forEach(t=>{const d=dijkstra(pi,t.a,t.b);if(!d){s+=99;return;}s+=d.cost;d.routes.forEach(id=>{S.owners[id]=pi;add.push(id);});});add.forEach(id=>S.owners[id]=null);return s;};
+  const base=cost([]);let best=null;
+  for(let m=1;m<1<<offer.length;m++){
+    const set=offer.filter((t,i)=>m>>i&1);if(set.length<min)continue;
+    const all=cost(set),c=all-base,pts=set.reduce((s,t)=>s+t.pts,0);
+    const v=pts-c-Math.max(0,all-cap)*3;
+    if(!best||v>best.v)best={v,set};
+  }
+  keepTickets(pi,offer,best.set);
+}
+/* hat seçme ağırlığı: her hat bir hamle de harcar, uzun hat daha çok puan verir */
+const WX=r=>r.len+1.5-SCORE[r.len]*0.3;
+const lenOf=ids=>ids.reduce((s,id)=>s+R[id].len,0);
+/* biletlerin ortak yolu: pahalı biletten başlayarak döşe, sonrakiler aynı hatları kullansın */
+function planX(pi){
+  const p=S.players[pi],need=new Map(),add=[];let left=p.wagons;
+  const open=p.tickets.filter(t=>!connected(pi,t.a,t.b)).sort((a,b)=>b.pts-a.pts);
+  for(const t of open){let d=dijkstra(pi,t.a,t.b,false,WX);if(!d)continue;
+    if(lenOf(d.routes)>left){d=dijkstra(pi,t.a,t.b);if(lenOf(d.routes)>left)continue;}
+    left-=lenOf(d.routes);d.routes.forEach(id=>{S.owners[id]=pi;add.push(id);need.set(id,(need.get(id)||0)+1);});}
+  add.forEach(id=>S.owners[id]=null);
+  return {need,left};
+}
+function expertTurn(){
+  const pi=S.cur,p=cp(),{need,left}=planX(pi),end=turnsToEnd(pi);
+  if(S.drewOne)return expertDraw(need,false);
+  if(S.turnsLeft!==null){const a=lastTurnClaim(pi);if(a)return actClaim(a.r,a.o);}
+  let best=null;
+  need.forEach((f,id)=>{const r=R[id],o=payOptions(p,r);if(!o.length)return;const v=r.len*10+f*3;if(!best||v>best.v)best={r,o:pickOpt(p,o),v};});
+  if(best)return actClaim(best.r,best.o);
+  if(need.size===0){
+    /* biletler bitti: son uzaksa yeni bilet; değilse tek vagonluk hatlara vagon harcamadan uzun hat bekle */
+    if(S.tickets.length&&left>=12&&end>=9)return actDrawTickets();
+    const a=bestAnyClaim(pi,end<4?1:p.wagons<=6?2:4,true);if(a)return actClaim(a.r,a.o);
+  }else if(handSize(p)>=16){const a=bestAnyClaim(pi,3,true);if(a)return actClaim(a.r,a.o);}
+  if(!canDrawAny()){const a=bestAnyClaim(pi,1);if(a)return actClaim(a.r,a.o);if(S.tickets.length&&p.wagons>=6)return actDrawTickets();return actPass();}
+  expertDraw(need,true);
+}
+function expertDraw(need,first){
+  const p=cp(),want={};let gray=0;
+  need.forEach((f,id)=>{const r=R[id];if(r.color==='gray')gray=Math.max(gray,r.len);else want[r.color]=(want[r.color]||0)+r.len;});
+  if(!need.size)R.forEach(r=>{if(r.len>=4&&r.len<=p.wagons&&S.owners[r.id]===null&&twinOK(S.cur,r)){if(r.color==='gray')gray=Math.max(gray,r.len);else want[r.color]=Math.max(want[r.color]||0,r.len);}});
+  let bi=-1,bv=0;
+  S.market.forEach((c,i)=>{if(!c||c==='wild')return;let v=(want[c]||0)-p.hand[c];
+    if(v<=0&&gray>p.hand[c]&&p.hand[c]>=2)v=0.1*p.hand[c]; // gri hat için en çok biriken renk
+    if(v>bv){bv=v;bi=i;}});
+  let ok;
+  if(bi>=0)ok=actTakeMarket(bi);
+  else if(S.deck.length||S.discard.length)ok=actTakeDeck();
+  else if(first&&S.market.includes('wild'))ok=actTakeMarket(S.market.indexOf('wild'));
+  else{const i=S.market.findIndex(c=>c&&c!=='wild');ok=i>=0?actTakeMarket(i):false;}
+  if(!ok){if(S.drewOne)endTurn();else actPass();}
 }
 function randomClaim(pi){
   const p=S.players[pi],c=[];
@@ -2536,7 +2649,8 @@ function finish(){
 /* sıradaki işi kim yapacak: bot hamlesi, bilet seçimi, sıra perdesi */
 function schedule(){
   clearTimeout(botTimer);
-  if(!S)return;
+  if(typeof timerSync==='function')timerSync();
+  if(!S||(typeof REPLAY!=='undefined'&&REPLAY))return;
   if(S.over)return uiResult();
   if(S.pending){if(isMine(S.players[S.pending.pi]))uiNeedTickets();else scheduleAuto();return;}
   const p=cp();
@@ -3136,6 +3250,7 @@ function render(){
   else if(MODE==='online'&&!isMine(p)){flap=T('flap_turn',{n:p.name});hint=T('h_other',{n:p.name});}
   else{flap=MODE==='online'?T('flap_you'):T('flap_turn',{n:p.name});hint=S.drewOne?T('h_second'):T('h_turn');}
   if(selColor&&v&&!S.over)hint=selColor==='wild'?T('h_sel_wild'):T('h_sel',{c:cn(selColor)});
+  if(REPLAY&&!S.over)hint=T('hi_play');
   setFlap(flap);$('#status').textContent=hint;
   const fc=$('#finalchip');fc.hidden=!(S.turnsLeft!==null&&!S.over);if(!fc.hidden)fc.textContent=T('last_round',{n:S.turnsLeft});
   $('#turnNo').textContent=T('round',{n:S.turnNo})+(S.players.some(q=>q.isBot)?' · '+T('diff_'+(S.diff||'medium')):'');
@@ -3169,7 +3284,7 @@ function render(){
   document.querySelectorAll('.route').forEach(el=>{
     const r=R[+el.dataset.id],o=S.owners[r.id];
     el.classList.toggle('taken',o!==null);
-    el.classList.toggle('blocked',o===null&&r.twin!==null&&S.owners[r.twin]!==null&&S.players.length<4);
+    el.classList.toggle('blocked',o===null&&r.twin!==null&&S.owners[r.twin]!==null&&!twinOpen());
     const can=mine&&!S.drewOne&&o===null&&twinOK(S.cur,r)&&payOptions(p,r).length>0;
     el.classList.toggle('can',can);
     const match=!!selColor&&o===null&&(selColor==='wild'||r.color===selColor||r.color==='gray');
@@ -3263,7 +3378,7 @@ function drawPop(){
   const slots=`<span class="slots">${Array.from({length:r.len},()=>`<i style="--c:${CARHEX[r.color]}"></i>`).join('')}</span>`;
   let body='',acts=[],opts=[];
   if(o!==null){const q=S.players[o];body=`<p><span class="dot" style="background:${q.color}"></span>${T('p_owner',{n:esc(q.name)})}</p>`;}
-  else if(r.twin!==null&&S.owners[r.twin]!==null&&!twinOK(vi>=0?vi:S.cur,r)){body=`<p class="bad">${T(S.players.length<4?'p_twin_closed':'p_twin_mine')}</p>`;}
+  else if(r.twin!==null&&S.owners[r.twin]!==null&&!twinOK(vi>=0?vi:S.cur,r)){body=`<p class="bad">${T(!twinOpen()?'p_twin_closed':'p_twin_mine')}</p>`;}
   else if(!v){body=`<p class="sub">${T('p_hidden')}</p>`;}
   else{
     opts=payOptions(v,r).sort((a,b)=>a.wild-b.wild||(b.c?v.hand[b.c]:0)-(a.c?v.hand[a.c]:0)).slice(0,3);
@@ -3302,7 +3417,49 @@ function withCover(p,then){
 function uiMyTurn(){
   if(ovKind==='lobby'||ovKind==='setup'||ovKind==='rules')return;
   withCover(cp(),()=>{});
-  if(MODE==='online'&&turnPing!==turnKey()){turnPing=turnKey();toast(T('t_your_turn'));}
+  if(MODE==='online'&&turnPing!==turnKey()){turnPing=turnKey();toast(T('t_your_turn'));turnNotify();}
+}
+/* ---------- tur süresi: her cihaz kendi sayacını tutar; süre dolunca oyuncunun cihazı, o yapamazsa yürütücü cihaz oynar ---------- */
+var TMK=null,TMEND=0,TMINT=null;
+const timerKey=()=>turnKey()+(S.pending?'-'+S.pending.nonce:'');
+function timerSync(){
+  const lim=S&&S.opts&&!S.over&&!REPLAY?S.opts.timer:0,p=lim?(S.pending?S.players[S.pending.pi]:cp()):null;
+  if(!lim||p.isBot){clearInterval(TMINT);TMINT=null;TMK=null;$('#timerchip').hidden=true;return;}
+  const k=timerKey();if(TMK!==k){TMK=k;TMEND=Date.now()+lim*(S.phase==='setup'?2:1)*1000;}
+  if(!TMINT)TMINT=setInterval(timerTick,500);timerTick();
+}
+function timerTick(){
+  if(!S||S.over||REPLAY||!TMK){clearInterval(TMINT);TMINT=null;$('#timerchip').hidden=true;return;}
+  /* yerel oyunda sıra perdesi ya da ana menü açıkken süre durur */
+  if(MODE==='local'&&(HOME.on||EXITED||ovKind==='cover'||ovKind==='setup'||ovKind==='exit'||ovKind==='rules'))TMEND+=500;
+  const left=Math.ceil((TMEND-Date.now())/1000),el=$('#timerchip');
+  el.hidden=false;el.textContent=Math.max(0,left);el.classList.toggle('low',left<=10);
+  if(left>0||TMK!==timerKey())return;
+  const p=S.pending?S.players[S.pending.pi]:cp();
+  if(isMine(p)||(MODE==='online'&&runnerUid()===ME&&left<=-8)){TMK=null;timeUp(p);}
+}
+/* süre doldu: bilet seçimi bot mantığıyla biter, normal turda desteden kart çekilir */
+function timeUp(p){
+  if(isMine(p))toast(T('t_timeout'));
+  log('lg_timeout',{n:p.name});closePop();hotCities=null;
+  const pd=S.pending;
+  if(pd){if(ovKind==='tickets')closeModal();tkHidden=null;botKeepTickets(pd.pi,pd.offer,pd.min);S.pending=null;if(pd.kind==='setup'){S.setupI++;nextSetup();}else endTurn();return;}
+  const who=S.cur,turn=S.turnNo,one=()=>{if(S.deck.length||S.discard.length)return actTakeDeck();const i=S.market.findIndex(c=>c&&(c!=='wild'||!S.drewOne));return i>=0&&actTakeMarket(i);};
+  if(!S.drewOne&&!one())return actPass();
+  if(!S.over&&S.cur===who&&S.turnNo===turn&&S.drewOne&&!one())endTurn();
+}
+/* ---------- sıra bildirimi: oyun arka planda açıkken ---------- */
+const canNotify=()=>'Notification' in window&&'serviceWorker' in navigator&&/^https?:$/.test(location.protocol);
+const notifOn=()=>canNotify()&&LS.get('ar-notif')==='1'&&Notification.permission==='granted';
+function turnNotify(){
+  if(!document.hidden){try{navigator.vibrate&&navigator.vibrate(90);}catch(e){}return;}
+  if(!notifOn())return;
+  navigator.serviceWorker.getRegistration().then(g=>g&&g.showNotification(T('game_name'),{body:T('nt_body',{c:ROOM}),tag:'sira',icon:'icons/icon-192.png',badge:'icons/favicon-32.png'})).catch(()=>{});
+}
+async function notifToggle(){
+  if(notifOn()){LS.set('ar-notif','0');return;}
+  let p=Notification.permission;if(p==='default')try{p=await Notification.requestPermission();}catch(e){}
+  if(p==='granted')LS.set('ar-notif','1');else toast(T('nt_denied'));
 }
 var tkHidden=null;
 const TKL={zh:['选择车票','关闭'],tr:['Biletlerini seç','Kapat'],en:['Choose tickets','Close'],de:['Tickets wählen','Schließen'],es:['Elegir billetes','Cerrar'],it:['Scegli biglietti','Chiudi']};
@@ -3329,45 +3486,79 @@ function uiNeedTickets(){
 }
 function uiResult(){
   if(resultKey===S.gid)return;resultKey=S.gid;
-  recordGame();
+  const ach=recordGame()||[];histSave();
   const r=S.result,isHost=MODE!=='online'||S.hostUid===ME||canHost();
-  modal('result',`<h2>${T('res_won',{n:esc(S.players[r[0].i].name)})}</h2><div class="tablewrap"><table class="res"><thead><tr><th>${T('th_player')}</th><th>${T('th_routes')}</th><th>${T('th_tickets')}</th><th>${T('th_long')}</th><th>${T('th_total')}</th></tr></thead><tbody>${r.map(x=>{const p=S.players[x.i];return `<tr><td><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${p.color};margin-right:6px"></span>${esc(p.name)}</td><td>${x.route}</td><td>+${x.tp} / −${x.tm}<br><span class="empty">${T('res_detail',{d:x.done,f:x.fail})}</span></td><td>${x.long}${x.bonus?' (+10)':''}</td><td class="tot">${x.total}</td></tr>`;}).join('')}</tbody></table></div><div class="row">${isHost?`<button class="btn primary" data-new>${MODE==='online'?T('res_same_room'):T('btn_new')}</button>`:`<span class="empty">${T('res_host')}</span>`}<button class="btn" data-x>${T('res_map')}</button><button class="btn" data-home>${T('hm_menu')}</button></div>`,
-    root=>{const n=root.querySelector('[data-new]');if(n)n.onclick=()=>{closeModal();newGameButton();};const hb=root.querySelector('[data-home]');if(hb)hb.onclick=()=>{if(MODE==='online')leaveRoom();homeShow('home');};root.querySelector('[data-x]').onclick=closeModal;});
+  modal('result',`<h2>${T('res_won',{n:esc(S.players[r[0].i].name)})}</h2><div class="tablewrap"><table class="res"><thead><tr><th>${T('th_player')}</th><th>${T('th_routes')}</th><th>${T('th_tickets')}</th><th>${T('th_long')}</th><th>${T('th_total')}</th></tr></thead><tbody>${r.map(x=>{const p=S.players[x.i];return `<tr><td><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${p.color};margin-right:6px"></span>${esc(p.name)}</td><td>${x.route}</td><td>+${x.tp} / −${x.tm}<br><span class="empty">${T('res_detail',{d:x.done,f:x.fail})}</span></td><td>${x.long}${x.bonus?' (+10)':''}</td><td class="tot">${x.total}</td></tr>`;}).join('')}</tbody></table></div>${ach.map(a=>`<p class="newach">${HMI.trophy}<span>${T('ac_new',{a:T('ac_'+a)})}</span></p>`).join('')}<div class="row">${isHost?`<button class="btn primary" data-new>${MODE==='online'?T('res_same_room'):T('btn_new')}</button>`:`<span class="empty">${T('res_host')}</span>`}<button class="btn" data-x>${T('res_map')}</button>${MODE==='local'&&histRec()?`<button class="btn" data-replay>${T('hi_play')}</button>`:''}<button class="btn" data-home>${T('hm_menu')}</button></div>`,
+    root=>{const n=root.querySelector('[data-new]');if(n)n.onclick=()=>{closeModal();newGameButton();};const hb=root.querySelector('[data-home]');if(hb)hb.onclick=()=>{if(MODE==='online')leaveRoom();homeShow('home');};root.querySelector('[data-x]').onclick=closeModal;const rp=root.querySelector('[data-replay]');if(rp)rp.onclick=()=>{const x=histRec();closeModal();rpStart(x);};});
 }
+/* ---------- maç geçmişi ve tekrar izleme ---------- */
+const HIST_MAX=12;
+var REPLAY=null;
+function histAll(){try{const v=JSON.parse(LS.get('ar-hist')||'[]');return Array.isArray(v)?v:[];}catch(e){return [];}}
+/* biten oyunun kaydı; hamle sırası eksikse (eski kayıt) null */
+function histRec(){
+  if(!S||!S.over||!S.result||!S.hist||S.hist.length!==S.players.reduce((a,p)=>a+p.routes.length,0))return null;
+  const mi=MODE==='online'?S.players.findIndex(p=>!p.isBot&&p.uid===ME):S.players.findIndex(p=>!p.isBot),q=S.players[0];
+  return {g:S.gid,t:Date.now(),m:S.map,net:netSig(),d:S.diff,me:mi,w:q.wagons+q.routes.reduce((a,id)=>a+R[id].len,0),p:S.players.map(p=>({n:p.name,c:p.color})),h:S.hist,r:S.result};
+}
+function histSave(){if(REPLAY)return;const x=histRec();if(!x||x.me<0)return;const a=histAll();if(a.some(y=>y.g===x.g))return;LS.set('ar-hist',JSON.stringify([x,...a].slice(0,HIST_MAX)));}
+function rpStart(x){
+  if(!x)return;leaveRoom();clearTimeout(botTimer);useMap(x.m);
+  if(netSig()!==x.net){toast(T('cont_bad'));return;}
+  if(HOME.on)homeHide();EXITED=true;
+  REPLAY={x,i:0,t:null};document.body.classList.add('rp');$('#rpBar').hidden=false;const g=$('#rpRange');g.max=x.h.length;
+  S={gid:'rp-'+rid(),map:x.m,rev:9,sig:'',diff:x.d||'medium',players:x.p.map(p=>({name:p.n,color:p.c,isBot:true,uid:null,hand:emptyHand(),tickets:[],wagons:x.w,score:0,routes:[]})),
+     owners:R.map(()=>null),deck:[],discard:[],market:[null,null,null,null,null],tickets:[],longs:[],cur:0,drewOne:false,turnsLeft:null,phase:'main',setupI:0,log:[],passes:0,over:false,turnNo:1,pending:null,result:null,lastClaim:null,fx:[],fxSeq:0};
+  timerSync();rpGo(0);rpPlay(true);
+}
+function rpGo(i){
+  const X=REPLAY;if(!X)return;i=Math.max(0,Math.min(X.x.h.length,i));const fwd=i===X.i+1;X.i=i;
+  S.owners=R.map(()=>null);S.log=[];S.players.forEach(p=>{p.routes=[];p.score=0;p.wagons=X.x.w;});
+  X.x.h.slice(0,i).forEach(v=>{const pi=Math.floor(v/10000),id=v%10000,p=S.players[pi],ro=R[id];if(!p||!ro)return;S.owners[id]=pi;p.routes.push(id);p.score+=SCORE[ro.len];p.wagons-=ro.len;S.cur=pi;S.log.unshift({k:'lg_claim',p:{n:p.name,r:id,p:SCORE[ro.len]}});});
+  if(fwd){const v=X.x.h[i-1];fx({t:'claim',pi:Math.floor(v/10000),rid:v%10000});}
+  S.over=i===X.x.h.length&&i>0;S.result=S.over?X.x.r:null;
+  $('#rpRange').value=i;$('#rpPos').textContent=i+'/'+X.x.h.length;
+  if(S.over)rpPlay(false);render();
+}
+function rpPlay(on){const X=REPLAY;if(!X)return;clearInterval(X.t);X.t=null;
+  if(on){if(X.i>=X.x.h.length)rpGo(0);X.t=setInterval(()=>rpGo(X.i+1),1100);}
+  $('#rpBar [data-rp="play"]').innerHTML=X.t?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>':HMI.play;}
+function rpStop(){if(!REPLAY)return;clearInterval(REPLAY.t);REPLAY=null;S=null;popState=null;document.body.classList.remove('rp');$('#rpBar').hidden=true;$('#status').textContent='';$('#hand').innerHTML='';$('#claimed').innerHTML='';$('#tokens').innerHTML='';}
+$('#rpBar').onclick=e=>{const b=e.target.closest('[data-rp]');if(!b||!REPLAY)return;const k=b.dataset.rp;
+  if(k==='close'){homeShow('profile');return;}
+  if(k==='play'){rpPlay(!REPLAY.t);return;}
+  rpPlay(false);rpGo(REPLAY.i+(k==='next'?1:-1));};
+$('#rpRange').oninput=e=>{if(!REPLAY)return;rpPlay(false);rpGo(+e.target.value);};
 var tt;
 function toast(t){if(typeof SFX!=='undefined')SFX.blip();const el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,2600);}
 
 /* ---------- online: oda, lobi, eşitleme ---------- */
-/* Ağ katmanı: Claude içinde Claude'un kaydını, kendi sitesinde Firebase Realtime Database'i kullanır.
-   Oyun durumu tek bir JSON metni olarak saklanır; iki sistem de aynı veriyi görür. */
+/* Ağ katmanı: Firebase Realtime Database. Oyun durumu tek bir JSON metni olarak saklanır.
+   Kurallar database.rules.json dosyasında; kimlik Firebase (misafirler için anonim) oturumundan gelir. */
+/* Başka oyuncunun yazdığı metinler sayfaya girmeden önce temizlenir: ad, renk, kod gibi alanlarla HTML sokulamasın */
+function safeNet(v){if(typeof v==='string')return v.replace(/[<>"`]/g,'');if(Array.isArray(v))return v.map(safeNet);if(v&&typeof v==='object'){const o={};for(const k in v)if(k!=='__proto__')o[safeNet(k)]=safeNet(v[k]);return o;}return v;}
+const roomSafe=d=>{const {state,chat,...x}=d,o=safeNet(x);if(state!==undefined)o.state=state;if(chat!==undefined)o.chat=chat;return o;};
+/* oda üyeleri: güvenlik kuralları koltuk listesini tarayamadığı için uid → true olarak ayrıca yazılır */
+const withMembers=d=>{const m={};(d.seats||[]).forEach(s=>{if(!s.isBot&&s.uid)m[s.uid]=true;});return {...d,members:m};};
 const clone=o=>JSON.parse(JSON.stringify(o));
 const toArr=x=>Array.isArray(x)?x.filter(Boolean):Object.values(x||{});
-function normRoom(d){if(!d)return null;d=clone(d);d.seats=toArr(d.seats).map(z=>({uid:z.uid||null,name:z.name||T('player'),isBot:!!z.isBot,color:z.color||null}));return d;}
-function claudeNet(){
-  const ref=c=>DB.doc('games/'+c);
-  return {
-    get:async c=>{const x=await ref(c).get();return x.exists?normRoom(x.data()):null;},
-    set:(c,d)=>ref(c).set(d),
-    watch:(c,cb,err)=>ref(c).onSnapshot(x=>cb(x.exists?normRoom(x.data()):null),err),
-    transact:async(c,fn)=>{
-      const r=ref(c);let lease={acquired:false};
-      for(let i=0;i<3&&!lease.acquired;i++){try{lease=await r.acquire({holder:ME+'-'+rid(),ttlMs:4000});}catch(e){break;}if(!lease.acquired)await new Promise(z=>setTimeout(z,700));}
-      const x=await r.get();if(!x.exists)throw {code:'no_room'};
-      const d=normRoom(x.data());if(fn(d)===false)return d;await r.set(d);return d;
-    }
-  };
-}
+function normRoom(d){if(!d)return null;d=roomSafe(clone(d));d.seats=toArr(d.seats).map(z=>({uid:z.uid||null,name:z.name||T('player'),isBot:!!z.isBot,color:z.color||null,...(z.elo?{elo:+z.elo||1000}:{})}));return d;}
 function fbNet(){
   if(!firebase.apps.length)firebase.initializeApp(window.FIREBASE_CONFIG);
   const db=firebase.database(),ref=c=>db.ref('games/'+c);
   return {
     get:async c=>{const x=await ref(c).get();return x.exists()?normRoom(x.val()):null;},
-    set:(c,d)=>ref(c).set(clone(d)),
+    set:(c,d)=>ref(c).set(withMembers(clone(d))),
     watch:(c,cb,err)=>{const h=x=>cb(x.exists()?normRoom(x.val()):null);ref(c).on('value',h,err);return ()=>ref(c).off('value',h);},
     transact:async(c,fn)=>{
-      const res=await ref(c).transaction(cur=>{if(cur===null)return null;const d=normRoom(cur);if(fn(d)===false)return;return clone(d);});
+      /* önce dinleyip sunucudaki veriyi al: işlem boş tahminle başlamasın (kurallar boş yazmayı reddeder) */
+      let h=null;const s0=await new Promise((ok,no)=>{h=ok;ref(c).on('value',ok,no);});
+      try{
+      if(!s0.exists())throw {code:'no_room'};
+      const res=await ref(c).transaction(cur=>{if(cur===null)return null;const d=normRoom(cur);if(fn(d)===false)return;return withMembers(clone(d));});
       if(!res.snapshot.exists())throw {code:'no_room'};
       return normRoom(res.snapshot.val());
+      }finally{ref(c).off('value',h);}
     },
     /* oyun durumunu yaz: yalnız sunucudaki durum bizim en son gördüğümüzse (ack). Değilse yazmaz, güncel odayı döndürür.
        Böylece bağlantısı kopup dönen cihaz eski durumuyla yenisini ezemez; bağlantı kayıtları (pres) da korunur. */
@@ -3391,9 +3582,21 @@ function fbNet(){
     drop:c=>ref(c).remove(),
     /* sohbet: games/<kod>/chat/<zaman sıralı anahtar>; oda dinleyicisi mesajları odayla birlikte getirir */
     chat:(c,m)=>ref(c).child('chat/'+Date.now().toString(36)+rid().slice(0,4)).set(m),
+    /* açık odalar: lobbies/<kod>; ev sahibinin bağlantısı koparsa sunucu siler */
+    lobbySet:(c,v)=>{const p=db.ref('lobbies/'+c);p.onDisconnect().remove().catch(()=>{});return p.set({...v,ts:TS()});},
+    lobbyDel:c=>{const p=db.ref('lobbies/'+c);p.onDisconnect().cancel().catch(()=>{});return p.remove();},
+    lobbyList:async()=>{const x=await db.ref('lobbies').get(),all=Object.entries(x.val()||{});
+      all.forEach(([c,v])=>{if(!v||!(v.ts>Date.now()-4*36e5))db.ref('lobbies/'+c).remove().catch(()=>{});}); // unutulmuş ilanlar
+      return all.map(([c,v])=>safeNet({...v,c})).filter(v=>/^[A-Z]{4}$/.test(v.c)&&v.ts>Date.now()-3*36e5&&v.n<MAXP).sort((a,b)=>b.n-a.n||b.ts-a.ts);},
+    /* sıralama: lb/<all | hafta>/<uid> */
+    boardTop:async k=>{const x=await db.ref('lb/'+k).orderByChild('s').limitToLast(50).get();return Object.entries(x.val()||{}).map(([u,v])=>safeNet({...v,u})).sort((a,b)=>b.s-a.s||a.g-b.g);},
+    boardGet:async(k,u)=>(await db.ref('lb/'+k+'/'+u).get()).val(),
+    boardSet:(k,u,v)=>db.ref('lb/'+k+'/'+u).set(v&&{...v,t:TS()}),
     chatTrim:(c,keys)=>Promise.all(keys.map(k=>ref(c).child('chat/'+k).remove()))
   };
 }
+const TS=()=>firebase.database.ServerValue.TIMESTAMP;
+const isDenied=e=>!!e&&(e.code==='PERMISSION_DENIED'||/permission/i.test(e.message||''));
 function writeError(e){
   if(e&&(e.code==='invalid_argument'||e.code==='PERMISSION_DENIED'||/permission/i.test(e.message||''))){canWrite=false;toast(T(NET&&NET.kind==='fb'?'e_nowrite_fb':'e_nowrite'));}
   else toast(T('e_net'));
@@ -3425,16 +3628,16 @@ function enterRoom(code){
   unsub=NET.watch(code,onRoom,()=>toast(T('e_lost')));
   if(unpres)unpres();unpres=NET.presence&&ME?NET.presence(code,ME):null;
 }
-function leaveRoom(){if(unsub)unsub();unsub=null;if(unpres)unpres();unpres=null;PRES=null;awaySince={};ACK=null;clearTimeout(hostTimer);MODE='local';ROOM=null;roomMeta=null;clearTimeout(botTimer);chatReset();}
+function leaveRoom(){lobbySync(null);if(unsub)unsub();unsub=null;if(unpres)unpres();unpres=null;PRES=null;awaySince={};ACK=null;clearTimeout(hostTimer);MODE='local';ROOM=null;roomMeta=null;clearTimeout(botTimer);chatReset();}
 /* ---------- oyun içi sohbet (yalnız Firebase'li çevrimiçi odada; lobide de açık) ---------- */
-var CHAT=[],chatKnown=null,chatOpen=false,chatUnread=0,chatPeekT=null,chatRaw=0;
+var CHAT=[],chatKnown=null,chatOpen=false,chatUnread=0,chatPeekT=null,chatRaw=0,chatKeys=[];
 const CHAT_MAX=60;
 const chatOn=()=>MODE==='online'&&!!ROOM&&!!roomMeta&&!!NET&&!!NET.chat;
 const chatSeat=uid=>((roomMeta&&roomMeta.seats)||[]).find(z=>z.uid&&z.uid===uid);
 function chatReset(){CHAT=[];chatKnown=null;chatUnread=0;chatRaw=0;chatClose();drawChatBtn();}
 function chatSync(c){
   const all=Object.entries(c||{}).filter(([k,m])=>m&&typeof m==='object'&&m.t).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);
-  chatRaw=all.length;
+  chatRaw=all.length;chatKeys=all.map(x=>x[0]);
   const list=all.slice(-CHAT_MAX).map(([k,m])=>({k,u:String(m.u||''),n:String(m.n||'').slice(0,24),t:String(m.t).slice(0,200)}));
   const first=chatKnown===null,fresh=first?[]:list.filter(m=>!chatKnown.has(m.k));
   if(!first&&!fresh.length&&list.length===CHAT.length){drawChatBtn();return;}
@@ -3501,7 +3704,7 @@ function chatSend(){
   const s=chatSeat(ME),code=ROOM;
   NET.chat(code,{u:ME,n:((s&&s.name)||MYNAME||T('player')).slice(0,24),t,ts:Date.now()}).catch(writeError);
   if(chatRaw>CHAT_MAX+20&&NET.chatTrim&&chatKnown){/* eski mesajları sil: oda verisi büyümesin */
-    NET.get(code).then(d=>{const ks=Object.keys((d&&d.chat)||{}).sort();if(ks.length>CHAT_MAX)return NET.chatTrim(code,ks.slice(0,ks.length-CHAT_MAX));}).catch(()=>{});}
+    NET.chatTrim(code,chatKeys.slice(0,chatKeys.length-CHAT_MAX)).catch(()=>{});}
 }
 $('#chatBtn').onclick=chatShow;$('#chatPeek').onclick=chatShow;$('#chatX').onclick=chatClose;
 $('#chatForm').onsubmit=e=>{e.preventDefault();chatSend();};
@@ -3532,10 +3735,10 @@ function onRoom(d,force){
   if(!d||!d.code){toast(T('e_closed'));leaveRoom();return showSetup();}
   const pk=presKey();trackPres(d);const pch=pk!==presKey();
   roomMeta={code:d.code,host:d.host,seats:d.seats,created:d.created||0,diff:d.diff||'medium'};
-  chatSync(d.chat);
+  chatSync(d.chat);lobbySync(d);
   if(d.status==='lobby'){clearTimeout(botTimer);lobbyHostCheck(d);return renderLobby(d);}
   if(!d.state)return;
-  let st;try{st=typeof d.state==='string'?JSON.parse(d.state):clone(d.state);}catch(e){return;}
+  let st;try{st=safeNet(typeof d.state==='string'?JSON.parse(d.state):clone(d.state));}catch(e){return;}
   if(ovKind==='lobby')closeModal();
   if(force||!S||st.gid!==S.gid||st.rev>S.rev||(st.rev===S.rev&&st.sig!==S.sig)){
     S=st;ACK=st.sig;while(S.owners.length<R.length)S.owners.push(null);
@@ -3560,9 +3763,11 @@ function renderLobby(d){lastLobby=d;
   const host=d.host===ME,inSeat=d.seats.some(s=>s.uid===ME);
   modal('lobby',`<h2>${T('lobby_h',{c:esc(d.code)})}</h2>${canLink()?'':`<p>${T('lobby_p')}</p>`}
     <div class="code" aria-label="${T('aria_code')}">${esc(d.code)}</div>${inviteHTML(d.code)}
-    <div class="opts">${d.seats.map((s,i)=>`<div class="seat">${(s.uid===ME||(host&&s.isBot))?`<button class="swbtn" data-lsw="${i}" style="background:${s.color||PCOL[i]}" aria-expanded="${lobbyOpen===i}" aria-label="${T('aria_color',{n:esc(s.name)})}"></button>`:`<span class="swbtn static" style="background:${s.color||PCOL[i]}"></span>`}<span class="nm">${esc(s.name)}</span><em>${s.isBot?T('tag_bot'):s.uid===d.host?T('tag_host'):T('tag_player')}${s.uid===ME?' · '+T('tag_you'):''}${!s.isBot&&isAway(s.uid)?' · '+T('tag_away'):''}</em>${host&&s.uid!==ME?`<button class="btn" data-rm="${i}" aria-label="${T('aria_rm')}">×</button>`:'<span></span>'}</div>${lobbyOpen===i?paletteHTML(s.color,d.seats.map(x=>x.color),'lpc'):''}`).join('')}</div>
+    <div class="opts">${d.seats.map((s,i)=>`<div class="seat">${(s.uid===ME||(host&&s.isBot))?`<button class="swbtn" data-lsw="${i}" style="background:${s.color||PCOL[i]}" aria-expanded="${lobbyOpen===i}" aria-label="${T('aria_color',{n:esc(s.name)})}"></button>`:`<span class="swbtn static" style="background:${s.color||PCOL[i]}"></span>`}<span class="nm">${esc(s.name)}</span><em>${s.isBot?T('tag_bot'):s.uid===d.host?T('tag_host'):T('tag_player')}${s.uid===ME?' · '+T('tag_you'):''}${s.elo?' · '+s.elo:''}${!s.isBot&&isAway(s.uid)?' · '+T('tag_away'):''}</em>${host&&s.uid!==ME?`<button class="btn" data-rm="${i}" aria-label="${T('aria_rm')}">×</button>`:'<span></span>'}</div>${lobbyOpen===i?paletteHTML(s.color,d.seats.map(x=>x.color),'lpc'):''}`).join('')}</div>
     ${mapHTML(d.map||'eu',host)}
     ${d.seats.some(z=>z.isBot)||host?diffHTML(d.diff||'medium',host):''}
+    ${optsHTML(d.opts,host)}
+    ${host&&NET.lobbySet&&FBA?`<label class="pubrow"><input type="checkbox" data-pub ${d.pub?'checked':''}><span><b>${T('pub_lbl')}</b><small>${T('pub_sub')}</small></span></label>`:''}
     <div class="row acts">${host?`<button class="btn" data-bot ${d.seats.length>=MAXP?'disabled':''}>${T('lobby_addbot')}</button><button class="btn primary" data-start ${d.seats.length<2?'disabled':''}>${T('btn_start')}</button>`:`<span class="empty">${inSeat?T('lobby_wait'):T('lobby_noseat')}</span>`}<button class="btn" data-leave>${T('lobby_leave')}</button></div>`,
     root=>{
       root.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{lobbyOpen=null;mutateRoom(d.code,x=>{x.seats.splice(+b.dataset.rm,1);}).catch(writeError);});
@@ -3578,7 +3783,9 @@ function renderLobby(d){lastLobby=d;
       const bb=root.querySelector('[data-bot]');if(bb)bb.onclick=()=>mutateRoom(d.code,x=>{if(x.seats.length>=MAXP)return false;const used=x.seats.map(s=>s.name);x.seats.push({uid:null,name:[...Array(MAXP).keys()].map(botName).find(n=>!used.includes(n))||T('bot_prefix'),isBot:true,color:firstFree(x.seats)});}).catch(writeError);
       root.querySelectorAll('[data-diff]').forEach(b=>b.onclick=()=>{const k=b.dataset.diff;LS.set('ar-diff',k);mutateRoom(d.code,x=>{x.diff=k;}).catch(writeError);});
       root.querySelectorAll('[data-map]').forEach(b=>b.onclick=()=>{const k=b.dataset.map;if(k!==setupMap){root.querySelectorAll('[data-map]').forEach(x=>{x.setAttribute('aria-checked',x===b);x.classList.toggle('busy',x===b);});}setupMap=k;LS.set('ar-map',k);mutateRoom(d.code,x=>{x.map=k;}).catch(writeError);});
-      const sb=root.querySelector('[data-start]');if(sb)sb.onclick=()=>{closeModal();newGame(d.seats,ME,d.diff||'medium',d.map||'eu');};
+      bindOpts(root,d.opts,o=>mutateRoom(d.code,x=>{x.opts=o;}).catch(writeError));
+      {const pb=root.querySelector('[data-pub]');if(pb)pb.onchange=()=>{const v=pb.checked;mutateRoom(d.code,x=>{x.pub=v;}).catch(writeError);};}
+      const sb=root.querySelector('[data-start]');if(sb)sb.onclick=()=>{closeModal();newGame(d.seats,ME,d.diff||'medium',d.map||'eu',d.opts);};
       root.querySelector('[data-leave]').onclick=async()=>{
         const code=d.code;
         /* ev sahibi ayrılırsa ev sahipliği sıradaki insana geçer; kimse kalmadıysa oda silinir */
@@ -3588,28 +3795,63 @@ function renderLobby(d){lastLobby=d;
       };
     });
 }
-async function createRoom(name){
-  const A='ABCDEFGHJKLMNPRSTUVYZ';let code='',tries=0;
-  do{code=Array.from({length:4},()=>A[Math.floor(Math.random()*A.length)]).join('');tries++;}while(tries<6&&(await NET.get(code)));
-  const d={code,host:ME,created:Date.now(),status:'lobby',diff:setupDiff,map:setupMap,seats:[{uid:ME,name,isBot:false,color:LS.get('ar-color')||PCOL[0]}]};
-  try{await NET.set(code,d);}catch(e){return writeError(e);}
-  roomMeta={code,host:ME,seats:d.seats,created:d.created};
-  enterRoom(code);
+/* açık oda ilanı: yalnız ev sahibi, yalnız lobide; değişmediyse yeniden yazılmaz */
+var LOBP=null;
+function lobbySync(d){
+  const on=d&&d.pub&&d.status==='lobby'&&d.host===ME&&FBA&&NET&&NET.lobbySet;
+  if(!on){if(LOBP){const c=LOBP.c;LOBP=null;NET.lobbyDel(c).catch(()=>{});}return;}
+  const me=d.seats.find(s=>s.uid===ME),v={u:ME,h:((me&&me.name)||T('player')).slice(0,18),m:d.map||'eu',n:d.seats.length},k=JSON.stringify(v);
+  if(LOBP&&LOBP.c===d.code&&LOBP.k===k)return;
+  LOBP={c:d.code,k};NET.lobbySet(d.code,v).catch(e=>{LOBP=null;if(isDenied(e))toast(T('pr_err'));});
 }
-async function joinRoom(code,name){
+var PROOMS=null,prBusy=false;
+async function prLoad(){if(prBusy||!NET||!NET.lobbyList)return;prBusy=true;
+  try{PROOMS=await NET.lobbyList();}catch(e){PROOMS='err';}
+  prBusy=false;const el=$('#prooms');if(el)el.innerHTML=prHTML();}
+function prHTML(){if(PROOMS==='err')return `<p class="empty">${T('pr_err')}</p>`;if(!PROOMS)return `<p class="empty">${T('bz_wait')}</p>`;
+  return PROOMS.length?PROOMS.slice(0,12).map(v=>`<div class="proom"><span class="nm"><b>${esc(v.h||'')}</b><small>${T('map_'+(MAPS[v.m]?v.m:'eu'))} · ${+v.n||1}/${MAXP}</small></span><button class="btn" data-prj="${esc(v.c)}">${T('join_room')}</button></div>`).join(''):`<p class="empty">${T('pr_none')}</p>`;}
+var MYELO=0;
+async function eloLoad(){MYELO=0;if(!FBA||LS.get('ar-lb')!=='1'||!NET||!NET.boardGet)return;try{const v=await NET.boardGet('all',ME);MYELO=v&&+v.s||1000;}catch(e){}}
+const mySeat=(name,color)=>({uid:ME,name,isBot:false,color,...(MYELO?{elo:MYELO}:{})});
+/* bu cihazın kurduğu odalar: bir günden eskiler açılışta silinir, veritabanı şişmez */
+const ROOM_TTL=24*36e5;
+function myRooms(){try{return JSON.parse(LS.get('ar-mine')||'[]').filter(x=>x&&x.c&&x.t);}catch(e){return [];}}
+async function sweepRooms(){const all=myRooms(),old=all.filter(x=>Date.now()-x.t>ROOM_TTL);if(!old.length||!NET)return;
+  LS.set('ar-mine',JSON.stringify(all.filter(x=>!old.includes(x))));
+  for(const x of old){if(x.c===ROOM)continue;try{const d=await NET.get(x.c);if(d&&d.created===x.t)await NET.drop(x.c);}catch(e){}}}
+async function createRoom(name,pub){
+  const A='ABCDEFGHJKLMNPRSTUVYZ';let code='',tries=0;
+  /* başkasının süren oyunu okunamaz (izin hatası): o kod dolu sayılır */
+  const taken=async c=>{try{return !!(await NET.get(c));}catch(e){if(isDenied(e))return true;throw e;}};
+  try{do{code=Array.from({length:4},()=>A[Math.floor(Math.random()*A.length)]).join('');tries++;}while(tries<6&&(await taken(code)));}catch(e){writeError(e);return false;}
+  const d={code,host:ME,created:Date.now(),status:'lobby',diff:setupDiff,map:setupMap,opts:setupOpts,pub:!!pub,seats:[mySeat(name,LS.get('ar-color')||PCOL[0])]};
+  try{await NET.set(code,d);}catch(e){writeError(e);return false;}
+  LS.set('ar-mine',JSON.stringify([...myRooms(),{c:code,t:d.created}].slice(-40)));
+  roomMeta={code,host:ME,seats:d.seats,created:d.created};
+  enterRoom(code);return true;
+}
+/* strict: katılamazsa odaya hiç girme (hızlı eşleşmede sıradaki oda denenir) */
+async function joinRoom(code,name,strict){
   code=(code||'').toUpperCase().replace(/[^A-Z]/g,'');
-  if(code.length!==4)return toast(T('e_code4'));
+  if(code.length!==4){toast(T('e_code4'));return false;}
   try{
     let err=null;
     await mutateRoom(code,d=>{
+      err=null;
       if(d.seats.some(s=>s.uid===ME))return false;
       if(d.status!=='lobby'){err=T('e_started');return false;}
       if(d.seats.length>=MAXP){err=T('e_full');return false;}
-      {const mc=LS.get('ar-color');d.seats.push({uid:ME,name,isBot:false,color:mc&&!d.seats.some(z=>z.color===mc)?mc:firstFree(d.seats)});}
+      {const mc=LS.get('ar-color');d.seats.push(mySeat(name,mc&&!d.seats.some(z=>z.color===mc)?mc:firstFree(d.seats)));}
     });
+    if(err&&strict)return false;
     if(err)toast(err);
-    closeModal();enterRoom(code);
-  }catch(e){if(e&&e.code==='no_room')toast(T('e_noroom'));else writeError(e);}
+    closeModal();enterRoom(code);return true;
+  }catch(e){if(strict)return false;if(e&&e.code==='no_room')toast(T('e_noroom'));else if(FBA&&isDenied(e))toast(T('e_started'));else writeError(e);return false;}
+}
+async function quickMatch(name){
+  let list=[];try{list=await NET.lobbyList();}catch(e){}
+  for(const v of list.filter(v=>v.u!==ME).slice(0,5))if(await joinRoom(v.c,name,true))return true;
+  return createRoom(name,true);
 }
 
 /* ---------- renk seçici ---------- */
@@ -3617,7 +3859,16 @@ function paletteHTML(cur,taken,key){return `<div class="palette" role="radiogrou
 var lobbyOpen=null,setupOpen=null;
 
 /* ---------- bot seviyesi ---------- */
-var setupDiff=(()=>{const v=LS.get('ar-diff');return ['easy','medium','hard'].includes(v)?v:'medium';})();
+var setupDiff=(()=>{const v=LS.get('ar-diff');return DIFFS.includes(v)?v:'medium';})();
+var setupOpts=(()=>{try{return normOpts(JSON.parse(LS.get('ar-opts')||'{}'));}catch(e){return normOpts();}})(),optOpen=false;
+const optIsStd=o=>Object.keys(OPT0).every(k=>o[k]===OPT0[k]);
+function optsHTML(raw,editable){const o=normOpts(raw);
+  const L={timer:[0,30,60,90].map(v=>[v,v?T('op_sec',{n:v}):T('op_none')]),len:['short','normal','long'].map(v=>[v,T('op_len_'+v)]),tk:[2,3,4,5].map(v=>[v,T('op_tkn',{n:v})]),twin:['auto','on','off'].map(v=>[v,T('op_twin_'+v)])};
+  const diff=Object.keys(L).filter(k=>o[k]!==OPT0[k]).map(k=>L[k].find(x=>x[0]===o[k])[1]).join(' · ');
+  return `<details class="optbox" ${optOpen?'open':''}><summary>${T('op_h')} <small>${diff||T('op_std')}</small></summary><div class="optgrid">${Object.keys(L).map(k=>`<label>${T('op_'+k)}<select data-opt="${k}" ${editable?'':'disabled'}>${L[k].map(([v,t])=>`<option value="${v}"${v===o[k]?' selected':''}>${t}</option>`).join('')}</select></label>`).join('')}</div></details>`;}
+/* değişen kuralı bildir: cb(yeni kurallar) */
+function bindOpts(root,raw,cb){const d=root.querySelector('.optbox');if(!d)return;d.addEventListener('toggle',()=>{if(d.isConnected)optOpen=d.open;});
+  root.querySelectorAll('[data-opt]').forEach(s=>s.onchange=()=>cb(normOpts({...normOpts(raw),[s.dataset.opt]:s.value})));}
 /* ana ekrana ekleme (PWA): yalnız Firebase'li http(s) sürümünde */
 var PWA={evt:null,ok:false};
 const isStandalone=()=>matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches||navigator.standalone===true;
@@ -3668,7 +3919,7 @@ function spdHTML(){const cur=botSpeed();return `<div class="field spdf"><label>$
 function drawSpd(){const el=document.getElementById('spdSet');if(el)el.innerHTML=spdHTML();}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-spd]');if(!b)return;LS.set('ar-botspeed',b.dataset.spd);document.querySelectorAll('[data-spd]').forEach(x=>x.setAttribute('aria-checked',x.dataset.spd===b.dataset.spd));});
 function diffHTML(cur,editable){
-  return `<div class="field"><label>${T('diff_label')}</label><div class="seg" role="radiogroup" aria-label="${T('diff_label')}">${['easy','medium','hard'].map(k=>`<button class="segb" role="radio" aria-checked="${k===cur}" data-diff="${k}" ${editable?'':'disabled'}>${T('diff_'+k)}</button>`).join('')}</div><small class="empty">${T('diff_help')}</small></div>${spdHTML()}`;
+  return `<div class="field"><label>${T('diff_label')}</label><div class="seg" role="radiogroup" aria-label="${T('diff_label')}">${DIFFS.map(k=>`<button class="segb" role="radio" aria-checked="${k===cur}" data-diff="${k}" ${editable?'':'disabled'}>${T('diff_'+k)}</button>`).join('')}</div><small class="empty">${T('diff_help')}</small></div>${spdHTML()}`;
 }
 /* ---------- kurulum ekranı ---------- */
 var setupMap=(()=>{try{const v=localStorage.getItem('ar-map');return ['us','as','af','sa','wd'].includes(v)?v:'eu';}catch(e){return 'eu';}})();
@@ -3679,7 +3930,7 @@ var setupCfg=[{name:T('player_n',{n:1}),isBot:false,color:PCOL[0],auto:true},{na
 /* dil değişince kullanıcının değiştirmediği varsayılan adları yeni dile çevir */
 function relocalizeSetup(){let b=0;setupCfg.forEach((c,i)=>{if(c.fromProfile&&!c.isBot&&typeof acctName==='function'){c.name=acctName();return;}if(c.isBot){if(c.auto)c.name=botName(b);b++;}else if(c.auto)c.name=T('player_n',{n:i+1});});}
 function showSetup(){
-  clearTimeout(botTimer);
+  clearTimeout(botTimer);rpStop();
   const rows=()=>setupCfg.map((c,i)=>`<div class="prow"><button class="swbtn" data-sw="${i}" style="background:${c.color}" aria-expanded="${setupOpen===i}" aria-label="${T('aria_color',{n:esc(c.name)})}"></button><input id="pn${i}" value="${esc(c.name)}" maxlength="18" aria-label="${T('aria_pname',{n:i+1})}"><select id="pt${i}" aria-label="${T('aria_ptype',{n:i+1})}"><option value="h"${c.isBot?'':' selected'}>${T('opt_human')}</option><option value="b"${c.isBot?' selected':''}>${T('opt_bot')}</option></select><button class="btn" data-rm="${i}" ${setupCfg.length<=2?'disabled':''} aria-label="${T('aria_rmplayer')}">×</button></div>${setupOpen===i?paletteHTML(c.color,setupCfg.map(x=>x.color),'pc'):''}`).join('');
   const onlineBody=()=>{
     if(!netReady)return `<p>${T('net_wait')}</p>`;
@@ -3688,6 +3939,7 @@ function showSetup(){
     return `<div class="field"><label for="myname">${T('your_name')}</label><input id="myname" maxlength="18" value="${esc(MYNAME||T('player'))}"></div>
       ${canWrite===false?`<p class="warn">${T('net_nowrite')}</p>`:''}
       ${INVITE?`<div class="invban"><b>${T('inv_got',{c:esc(INVITE)})}</b><small>${T('inv_got_p')}</small></div>`:`<div class="row"><button class="btn primary" data-create ${canWrite===false?'disabled':''}>${T('create_room')}</button></div>`}
+      ${INVITE||!FBA?'':`<div class="field"><label>${T('pr_h')}</label><div class="prooms" id="prooms">${prHTML()}</div><div class="row"><button class="btn" data-quick>${T('pr_quick')}</button><button class="btn" data-prr>${T('pr_refresh')}</button></div></div>`}
       <div class="field"><label for="code">${T('room_code')}</label><div class="row"><input id="code" maxlength="4" placeholder="ABCD" autocomplete="off" style="text-transform:uppercase;width:110px" value="${INVITE||''}"><button class="btn${INVITE?' primary':''}" data-join>${T('join_room')}</button>${last?`<button class="btn" data-back>${T('back_room',{c:esc(last)})}</button>`:''}</div></div>`;
   };
   const contHTML=()=>{if(S&&!S.over&&MODE==='local'&&!EXITED)return '';const d=loadSave();if(!d)return '';const s=d.s;
@@ -3696,7 +3948,7 @@ function showSetup(){
   const redraw=()=>modal('setup',`<div class="sg-a"><div class="row" style="justify-content:space-between">${!S||S.over||EXITED?`<button class="btn hmback" data-home>‹ ${T('hm_menu')}</button>`:''}<h2 style="flex:1">${T('setup_h')}</h2>${langSelectHTML('setupLang')}</div>
     ${INVITE&&setupTab==='online'?'':`${mapHTML(setupMap,true)}`}</div>
     <div class="sg-b"><div class="tabs" role="tablist"><button role="tab" class="tab" aria-selected="${setupTab==='local'}" data-tab="local">${T('tab_local')}</button><button role="tab" class="tab" aria-selected="${setupTab==='online'}" data-tab="online">${T('tab_online')}</button></div>
-    ${setupTab==='local'?`<p class="lsp">${T('setup_local_p')}</p><div class="opts">${rows()}</div>${diffHTML(setupDiff,true)}`
+    ${setupTab==='local'?`<p class="lsp">${T('setup_local_p')}</p><div class="opts">${rows()}</div>${diffHTML(setupDiff,true)}${optsHTML(setupOpts,true)}`
     :`<p class="lsp">${T('setup_online_p')}</p>${onlineBody()}`}</div>${setupTab==='local'||(S&&!S.over&&MODE==='local')?`<div class="row acts">${setupTab==='local'?`<button class="btn" data-add ${setupCfg.length>=MAXP?'disabled':''}>${T('add_player')}</button>`:''}${S&&!S.over&&MODE==='local'&&!EXITED?`<button class="btn" data-cancel>${T('cancel_back')}</button>`:''}${setupTab==='local'?`<button class="btn primary" data-go>${T('btn_start')}</button>`:''}</div>`:''}`,
     root=>{
       root.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{setupTab=b.dataset.tab;redraw();});
@@ -3716,10 +3968,14 @@ function showSetup(){
         root.querySelectorAll('[data-sw]').forEach(b=>b.onclick=()=>{sync();const i=+b.dataset.sw;setupOpen=setupOpen===i?null:i;redraw();});
         root.querySelectorAll('[data-pc]').forEach(b=>b.onclick=()=>{sync();if(setupOpen!==null)setupCfg[setupOpen].color=b.dataset.pc;setupOpen=null;redraw();});
         root.querySelectorAll('[data-diff]').forEach(b=>b.onclick=()=>{sync();setupDiff=b.dataset.diff;LS.set('ar-diff',setupDiff);redraw();});
-        root.querySelector('[data-go]').onclick=()=>{sync();leaveRoom();closeModal();newGame(setupCfg.map(c=>({...c})),null,setupDiff,setupMap);};
+        bindOpts(root,setupOpts,o=>{sync();setupOpts=o;LS.set('ar-opts',JSON.stringify(o));redraw();});
+        root.querySelector('[data-go]').onclick=()=>{sync();leaveRoom();closeModal();newGame(setupCfg.map(c=>({...c})),null,setupDiff,setupMap,setupOpts);};
       }else{
         const nm=()=>{const v=(root.querySelector('#myname')||{}).value;MYNAME=(v||'').trim()||T('player');LS.set('ar-name',MYNAME);return MYNAME;};
         const cb=root.querySelector('[data-create]');if(cb)cb.onclick=async()=>{btnBusy(cb,true);const n=nm();leaveRoom();closeModal();showBusy(T('bz_room'),0);try{await createRoom(n);}finally{hideBusy();}};
+        const pl=root.querySelector('#prooms');if(pl){prLoad();root.querySelector('[data-prr]').onclick=prLoad;
+          pl.onclick=async e=>{const b=e.target.closest('[data-prj]');if(!b)return;const n=nm();btnBusy(b,true);leaveRoom();if(!(await joinRoom(b.dataset.prj,n)))prLoad();if(b.isConnected)btnBusy(b,false);};
+          root.querySelector('[data-quick]').onclick=async e=>{const b=e.currentTarget,n=nm();btnBusy(b,true);leaveRoom();try{await quickMatch(n);}finally{if(b.isConnected)btnBusy(b,false);}};}
         const jb=root.querySelector('[data-join]');if(jb)jb.onclick=async()=>{const n=nm();btnBusy(jb,true);leaveRoom();try{await joinRoom(root.querySelector('#code').value,n);}finally{if(jb.isConnected)btnBusy(jb,false);}};
         const bk=root.querySelector('[data-back]');if(bk)bk.onclick=()=>{const n=nm();leaveRoom();joinRoom(LS.get('ar-room'),n);};
         const ci=root.querySelector('#code');if(ci)ci.onkeydown=e=>{if(e.key==='Enter')jb.click();};
@@ -3777,6 +4033,7 @@ $('#lsMenu').onclick=()=>openSheet(LS.get('ar-sheet')||'players');
 var EXITED=false;
 function exitDialog(){
   closeSheet();closePop();
+  if(REPLAY){homeShow('profile');return;}
   if(!S||S.over){homeShow('home');return;}
   const online=MODE==='online'&&roomMeta,host=online&&roomMeta.host===ME;
   const body=online?`<p>${T(host?'ex_online_host':'ex_online')}</p><div class="row acts"><button class="btn primary" data-exleave>${T(host?'ex_lobby':'ex_leave')}</button><button class="btn" data-x>${T('ex_back')}</button></div>`
@@ -3858,7 +4115,7 @@ const rulesHTML=()=>`
 <p class="goal">${T('r_goal')}</p>
 <section><h4>${T('r_turn_h')}</h4>
 <p style="margin-bottom:8px">${T('r_turn_p')}</p>
-<div class="acts">
+<div class="acts3">
  <div class="act"><div class="ic">${mc('red')}${mc('blue')}</div><b>${T('r_a1_t')}</b><small>${T('r_a1_d')}</small></div>
  <div class="act"><div class="ic">${mc('yellow')}${mc('yellow')}${mc('yellow')}</div><b>${T('r_a2_t')}</b><small>${T('r_a2_d')}</small></div>
  <div class="act"><div class="ic"><span class="stamp" style="width:30px;height:30px;border-radius:50%;border:2px solid var(--oxblood);color:var(--oxblood);display:grid;place-items:center;font-family:var(--stencil);font-weight:800">8</span></div><b>${T('r_a3_t')}</b><small>${T('r_a3_d')}</small></div>
@@ -3994,7 +4251,7 @@ var suppressClick=false;
 })();
 MYNAME=LS.get('ar-name')||'';
 /* ---------- ana menü, giriş ve profil ---------- */
-const APPV='1.7';
+const APPV='1.8';
 const HMI={
   gear:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8Zm8.2 4.6.1-1.2-.1-1.2 2-1.6-2-3.4-2.4.9a8 8 0 0 0-2-1.2L15.4 3h-3.9l-.4 2.5a8 8 0 0 0-2 1.2l-2.4-.9-2 3.4 2 1.6-.1 1.2.1 1.2-2 1.6 2 3.4 2.4-.9a8 8 0 0 0 2 1.2l.4 2.5h3.9l.4-2.5a8 8 0 0 0 2-1.2l2.4.9 2-3.4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>',
   user:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 20.5c.8-4 3.8-6.2 7.5-6.2s6.7 2.2 7.5 6.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
@@ -4028,8 +4285,33 @@ async function setGoogle(u){
 }
 /* istatistik */
 const stKey=()=>ACCT&&ACCT.kind==='google'?'ar-stats-'+ACCT.uid:'ar-stats';
-const stEmpty=()=>({played:0,wins:0,best:0,tickets:0,routes:0,long:0,maps:{},gids:[]});
-function stParse(k){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v&&typeof v==='object'?Object.assign(stEmpty(),v,{maps:v.maps||{},gids:v.gids||[]}):null;}catch(e){return null;}}
+const stEmpty=()=>({played:0,wins:0,best:0,tickets:0,routes:0,long:0,maps:{},gids:[],streak:0,ach:{}});
+/* rozetler: kazanılan rozetin zamanı istatistikle birlikte saklanır (Google hesabında buluta da gider) */
+const ACHS=['first','win','win10','streak','online','tour','world','expert','score','perfect','nowild','chain','six'];
+function achCheck(st,mi,r,win){
+  const p=S.players[mi],ks=Object.keys(MAPS),own=p.routes.map(id=>R[id]);
+  const one=()=>{if(own.length<10)return false;const seen=new Set([own[0].a]);let g=true;while(g){g=false;own.forEach(x=>{if(seen.has(x.a)!==seen.has(x.b)){seen.add(x.a);seen.add(x.b);g=true;}});}return own.every(x=>seen.has(x.a));};
+  const ok={first:true,win,win10:st.wins>=10,streak:st.streak>=3,online:win&&MODE==='online'&&humanCount()>1,tour:ks.every(k=>st.maps[k]&&st.maps[k].p),world:ks.every(k=>st.maps[k]&&st.maps[k].w),
+    expert:win&&S.players.some(q=>q.isBot&&(q.diff||S.diff)==='expert'),score:r.total>=100,perfect:win&&r.done>=4&&!r.fail,nowild:win&&!!S.hist&&!p.jk,chain:one(),six:own.filter(x=>x.len===6).length>=3};
+  const fresh=ACHS.filter(k=>ok[k]&&!st.ach[k]);fresh.forEach(k=>{st.ach[k]=Date.now();});return fresh;
+}
+/* haftanın adı (ISO, UTC): 2026w51 */
+function weekKey(d){const x=new Date(d||Date.now());x.setUTCHours(0,0,0,0);x.setUTCDate(x.getUTCDate()+4-(x.getUTCDay()||7));const y=x.getUTCFullYear();return y+'w'+String(Math.ceil(((x-Date.UTC(y,0,1))/864e5+1)/7)).padStart(2,'0');}
+/* Elo: her insan rakibe karşı ayrı sonuç, toplam K=32; rakiplerin derecesi oyuna girerken koltuğa yazılan değer */
+function eloDelta(me,mine,others){const s=others.reduce((a,o)=>a+(mine>o.total?1:mine===o.total?0.5:0)-1/(1+Math.pow(10,(o.elo-me)/400)),0);return Math.round(32*s/others.length);}
+async function rateGame(mi,r,win){
+  if(MODE!=='online'||!FBA||LS.get('ar-lb')!=='1'||!NET.boardSet)return;
+  const others=S.result.filter(x=>x.i!==mi&&!S.players[x.i].isBot).map(x=>({total:x.total,elo:S.players[x.i].elo||1000}));if(!others.length)return;
+  const n=S.players[mi].name.slice(0,18),wk=weekKey(),uid=ME;
+  try{
+    const a=await NET.boardGet('all',uid),old=a?+a.s:1000,now=Math.max(100,old+eloDelta(old,r.total,others));
+    await NET.boardSet('all',uid,{n,s:now,g:(a?a.g:0)+1,w:(a?a.w:0)+(win?1:0)});
+    const b=await NET.boardGet(wk,uid);
+    await NET.boardSet(wk,uid,{n,s:(b?b.s:0)+(win?3:1),g:(b?b.g:0)+1,w:(b?b.w:0)+(win?1:0)});
+    MYELO=now;toast(T('lb_new',{a:old,b:now}));
+  }catch(e){}
+}
+function stParse(k){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v&&typeof v==='object'?Object.assign(stEmpty(),v,{maps:v.maps||{},gids:v.gids||[],ach:v.ach||{}}):null;}catch(e){return null;}}
 function stGet(){return stParse(stKey())||stEmpty();}
 function stPut(s){try{localStorage.setItem(stKey(),JSON.stringify(s));}catch(e){}
   if(ACCT&&ACCT.kind==='google'&&window.firebase&&firebase.database){try{firebase.database().ref('users/'+ACCT.uid+'/stats').set(s).then(()=>{CLOUD=true;},()=>{CLOUD=false;});}catch(e){CLOUD=false;}}}
@@ -4037,13 +4319,13 @@ async function syncCloud(){
   if(!ACCT||ACCT.kind!=='google')return;
   const uid=ACCT.uid,cache=stParse('ar-stats-'+uid),guest=stParse('ar-stats');
   let cloud=null;
-  try{const x=await Promise.race([firebase.database().ref('users/'+uid+'/stats').get(),new Promise((_,j)=>setTimeout(()=>j('t'),6000))]);cloud=x.exists()?Object.assign(stEmpty(),x.val()):null;if(cloud){cloud.maps=cloud.maps||{};cloud.gids=cloud.gids?Object.values(cloud.gids):[];}CLOUD=true;}catch(e){CLOUD=false;}
+  try{const x=await Promise.race([firebase.database().ref('users/'+uid+'/stats').get(),new Promise((_,j)=>setTimeout(()=>j('t'),6000))]);cloud=x.exists()?Object.assign(stEmpty(),x.val()):null;if(cloud){cloud.maps=cloud.maps||{};cloud.ach=cloud.ach||{};cloud.gids=cloud.gids?Object.values(cloud.gids):[];}CLOUD=true;}catch(e){CLOUD=false;}
   let best=[cloud,cache].filter(Boolean).sort((a,b)=>b.played-a.played)[0]||null;
   if(!LS.get('ar-merged-'+uid)&&guest&&guest.played>0){
     best=best||stEmpty();
     const g=guest;best.played+=g.played;best.wins+=g.wins;best.best=Math.max(best.best,g.best);best.tickets+=g.tickets;best.routes+=g.routes;best.long+=g.long;
     Object.entries(g.maps).forEach(([k,m])=>{const b=best.maps[k]||(best.maps[k]={p:0,w:0,b:0});b.p+=m.p;b.w+=m.w;b.b=Math.max(b.b,m.b);});
-    best.gids=[...best.gids,...g.gids].slice(-30);
+    best.gids=[...best.gids,...g.gids].slice(-30);best.ach={...g.ach,...best.ach};
     LS.set('ar-merged-'+uid,'1');toast(T('au_merge'));
   }
   if(!best)best=stEmpty();
@@ -4051,7 +4333,7 @@ async function syncCloud(){
   if(CLOUD&&(!cloud||best.played!==cloud.played))stPut(best);
 }
 function recordGame(){
-  if(HEADLESS||!S||!S.over||!S.result)return;
+  if(HEADLESS||!S||!S.over||!S.result||REPLAY)return;
   const mi=MODE==='online'?S.players.findIndex(p=>!p.isBot&&p.uid===ME):S.players.findIndex(p=>!p.isBot);
   if(mi<0)return;
   const st=stGet();if(st.gids.includes(S.gid))return;
@@ -4059,7 +4341,8 @@ function recordGame(){
   const win=S.result[0].total===r.total;
   st.played++;if(win)st.wins++;st.best=Math.max(st.best,r.total);st.tickets+=r.done;st.routes+=(S.players[mi].routes||[]).length;if(r.bonus)st.long++;
   const m=st.maps[S.map||'eu']||(st.maps[S.map||'eu']={p:0,w:0,b:0});m.p++;if(win)m.w++;m.b=Math.max(m.b,r.total);
-  st.gids=[...st.gids,S.gid].slice(-30);stPut(st);
+  st.streak=win?(st.streak||0)+1:0;const fresh=achCheck(st,mi,r,win);
+  st.gids=[...st.gids,S.gid].slice(-30);stPut(st);rateGame(mi,r,win);return fresh;
 }
 /* Google girişi */
 function authErr(e){const c=e&&e.code||'';if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request'||c==='auth/user-cancelled')return;
@@ -4100,7 +4383,7 @@ function vHome(){
     <div class="hmacts">${contCard()}
       <button class="hmplay" data-hplay><span class="ic">${HMI.play}</span><span class="tx"><b>${T('hm_play')}</b><small>${T('hm_play_sub')}</small></span></button>
       <button class="hmonl" data-honline><span class="ic">${HMI.net}</span><span class="tx"><b>${T('hm_online')}</b><small>${T('hm_online_sub')}</small></span></button>
-      <div class="hmtiles"><button class="hmtile" data-hgo="profile">${HMI.user}<span>${T('hm_profile')}</span></button><button class="hmtile" data-hhow>${HMI.book}<span>${T('hm_how')}</span></button><button class="hmtile" data-hgo="settings">${HMI.gear}<span>${T('hm_settings')}</span></button></div>
+      <div class="hmtiles"><button class="hmtile" data-hgo="profile">${HMI.user}<span>${T('hm_profile')}</span></button><button class="hmtile" data-hgo="board">${HMI.trophy}<span>${T('lb_h')}</span></button><button class="hmtile" data-hhow>${HMI.book}<span>${T('hm_how')}</span></button><button class="hmtile" data-hgo="settings">${HMI.gear}<span>${T('hm_settings')}</span></button></div>
     </div></div>`;
 }
 function vProfile(){
@@ -4114,7 +4397,26 @@ function vProfile(){
     <div class="hmcard hmstats"><h2>${T('pf_stats')}</h2>${st.played?`<div class="hmgrid">${tile(st.played,'st_played')}${tile(st.wins,'st_wins')}${tile(rate+'%','st_rate')}${tile(st.best,'st_best')}${tile(st.tickets,'st_tickets')}${tile(st.routes,'st_routes')}</div>
       ${maps.length?`<table class="hmtbl"><thead><tr><th>${T('st_map')}</th><th>${T('st_played')}</th><th>${T('st_wins')}</th><th>${T('st_best')}</th></tr></thead><tbody>${maps.map(k=>{const m=st.maps[k];return `<tr><td>${T('map_'+k)}</td><td>${m.p}</td><td>${m.w}</td><td>${m.b}</td></tr>`;}).join('')}</tbody></table>`:''}
       <button class="btn hmreset" data-hreset>${T(hmResetArm>Date.now()?'st_reset_q':'st_reset')}</button>`:`<p class="empty">${T('st_none')}</p>`}</div>
+    ${achCard(st)}${histCard()}
   </div></div>`;
+}
+function achCard(st){const n=ACHS.filter(k=>st.ach[k]).length;return `<div class="hmcard hmstats hmwide"><h2>${T('ac_h')} ${n}/${ACHS.length}</h2><div class="achs">${ACHS.map(k=>`<div class="ach${st.ach[k]?'':' off'}">${HMI.trophy}<span><b>${T('ac_'+k)}</b><small>${T('ac_'+k+'_d')}</small></span></div>`).join('')}</div></div>`;}
+function histCard(){const a=histAll();return `<div class="hmcard hmstats hmwide"><h2>${T('hi_h')}</h2>${a.length?a.map((x,i)=>{const k=x.r.findIndex(q=>q.i===x.me);return `<div class="hist"><span class="nm"><b>${T('map_'+(MAPS[x.m]?x.m:'eu'))}</b><small>${new Date(x.t).toLocaleDateString(LANG)} · ${T('hi_rank',{r:k+1,n:x.p.length,p:k>=0?x.r[k].total:0})}</small></span><button class="btn" data-hrep="${i}">${HMI.play}<span>${T('hi_play')}</span></button></div>`;}).join(''):`<p class="empty">${T('hi_none')}</p>`}</div>`;}
+/* sıralama ekranı */
+var LB={tab:'week',rows:null,n:0};
+async function lbLoad(){const tab=LB.tab,n=++LB.n;LB.rows=null;if(HMV==='board')hmRender();let v='err';
+  try{if(NET&&NET.boardTop&&FBA)v=await NET.boardTop(tab==='week'?weekKey():'all');}catch(e){}
+  if(n!==LB.n)return;LB.rows=v;if(HMV==='board'&&HOME.on)hmRender();}
+function vBoard(){
+  const j=LS.get('ar-lb')==='1',rows=LB.rows;
+  return `${hmTop(T('lb_h'))}<div class="hmscroll"><div class="hmcard hmset lbcard"><div class="seg" role="radiogroup">${['week','all'].map(k=>`<button class="segb" role="radio" aria-checked="${LB.tab===k}" data-lbt="${k}">${T('lb_'+k)}</button>`).join('')}</div>
+    <div>${rows===null?`<p class="empty">${T('bz_wait')}</p>`:rows==='err'?`<p class="empty">${T('lb_err')}</p>`:rows.length?rows.map((x,i)=>`<div class="lbrow${x.u===ME?' me':''}"><span class="ps">${i+1}</span><span class="nm">${esc(x.n||'')}<small>${T('lb_gw',{g:+x.g||0,w:+x.w||0})}</small></span><span class="sc">${+x.s||0}</span></div>`).join(''):`<p class="empty">${T('lb_none')}</p>`}</div>
+    <p>${T('lb_info')}</p>${rows==='err'?'':`${j?'':`<p>${T('lb_join_p')}</p>`}<button class="btn${j?'':' primary'}" data-lbj>${T(j?'lb_leave':'lb_join')}</button>`}</div></div>`;
+}
+async function lbToggle(){
+  if(LS.get('ar-lb')==='1'){LS.set('ar-lb','0');MYELO=0;for(const k of ['all',weekKey()])try{await NET.boardSet(k,ME,null);}catch(e){}}
+  else{LS.set('ar-lb','1');eloLoad();}
+  lbLoad();
 }
 function vSettings(){
   const on=SFX.on();
@@ -4122,6 +4424,7 @@ function vSettings(){
     <div class="hmrow"><span>${T('se_lang')}</span>${langSelectHTML('hmLang')}</div>
     <div class="hmrow"><span>${T('se_sound')}</span><button class="hmsw" role="switch" aria-checked="${on}" data-hsfx><i></i><em>${T(on?'se_on':'se_off')}</em></button></div>
     <div class="hmrow col">${spdHTML()}</div>
+    ${canNotify()?`<div class="hmrow"><span>${T('nt_row')}<br><small>${T('nt_note')}</small></span><button class="hmsw" role="switch" aria-checked="${notifOn()}" data-hnot><i></i><em>${T(notifOn()?'se_on':'se_off')}</em></button></div>`:''}
     ${canInstall()?`<div class="hmrow"><span>${T('se_install')}</span><button class="btn primary" data-install>${T('pwa_btn')}</button></div>`:''}
     <div class="hmrow"><span>${T('pf_acct')}</span><button class="btn" data-hgo="profile">${esc(acctName())}</button></div>
     ${PWA.ok?`<div class="hmrow"><span>${T('upd_row')}</span><button class="btn" data-hupd>${T(UPD.ready?'upd_go':'upd_check')}</button></div>`:''}
@@ -4132,25 +4435,25 @@ function vSplash(){return SPLASH_HTML;}
 function hmRender(){
   const h=hmEl();if(!h)return;const v=HMV||'home';
   h.dataset.v=v;
-  h.querySelector('.hmview').innerHTML=v==='splash'?vSplash():v==='login'?vLogin():v==='profile'?vProfile():v==='settings'?vSettings():vHome();
+  h.querySelector('.hmview').innerHTML=v==='splash'?vSplash():v==='login'?vLogin():v==='profile'?vProfile():v==='settings'?vSettings():v==='board'?vBoard():vHome();
   SFX.sync();updSync();
   const ls=h.querySelector('#hmLang');if(ls)ls.onchange=e=>setLang(e.target.value);
   const nm=h.querySelector('#hmName');if(nm){const sv=()=>{const v=nm.value.trim().slice(0,18);if(v&&v!==acctName()){setAcctName(v);}};nm.onchange=sv;nm.onblur=sv;nm.onkeydown=e=>{if(e.key==='Enter')nm.blur();};}
 }
 function hmGo(v,nopush){
   if(v==='back'){if(HMPUSH){HMPUSH=false;try{history.back();}catch(e){}return;}v='home';}
-  if((v==='profile'||v==='settings')&&!nopush&&HMV==='home'){try{history.pushState({hm:v},'');HMPUSH=true;}catch(e){}}
+  if((v==='profile'||v==='settings'||v==='board')&&!nopush&&HMV==='home'){try{history.pushState({hm:v},'');HMPUSH=true;}catch(e){}}
   if(v==='home'&&!ACCT)v='login';
-  HMV=v;hmRender();const s=hmEl().querySelector('.hmscroll');if(s)s.scrollTop=0;
+  HMV=v;if(v==='board')lbLoad();else hmRender();const s=hmEl().querySelector('.hmscroll');if(s)s.scrollTop=0;
 }
 function homeShow(v){
-  clearTimeout(botTimer);closeSheet&&closeSheet();closePop&&closePop();
+  clearTimeout(botTimer);closeSheet&&closeSheet();closePop&&closePop();rpStop();
   if(ovKind)closeModal();
   const h=hmEl();h.hidden=false;document.body.classList.add('hmon');
   hmGo(v||(ACCT?'home':'login'),true);
 }
 function homeHide(){const h=hmEl();h.hidden=true;if(UPD.ready)updBar().hidden=true;document.body.classList.remove('hmon');HMPUSH=false;}
-window.addEventListener('popstate',()=>{if(HOME.on&&(HMV==='profile'||HMV==='settings')){HMPUSH=false;hmGo('home',true);}});
+window.addEventListener('popstate',()=>{if(HOME.on&&(HMV==='profile'||HMV==='settings'||HMV==='board')){HMPUSH=false;hmGo('home',true);}});
 function hmClick(e){
   const t=e.target.closest('button');if(!t||t.disabled)return;
   if(t.dataset.hgo){hmGo(t.dataset.hgo);return;}
@@ -4162,8 +4465,12 @@ function hmClick(e){
   if(t.hasAttribute('data-hhow')){showRules('home');return;}
   if(t.hasAttribute('data-hcont')){const d=loadSave();if(d){homeHide();if(!resumeSave(d))homeShow('home');}return;}
   if(t.hasAttribute('data-hcdel')){dropSave();hmRender();return;}
+  if(t.dataset.hrep){rpStart(histAll()[+t.dataset.hrep]);return;}
+  if(t.dataset.lbt){LB.tab=t.dataset.lbt;lbLoad();return;}
+  if(t.hasAttribute('data-lbj')){t.disabled=true;lbToggle();return;}
+  if(t.hasAttribute('data-hnot')){notifToggle().then(()=>{if(HMV==='settings')hmRender();});return;}
   if(t.hasAttribute('data-hsfx')){SFX.toggle();hmRender();return;}
-  if(t.hasAttribute('data-hreset')){if(hmResetArm>Date.now()){hmResetArm=0;const s=stEmpty();s.gids=stGet().gids;stPut(s);}else{hmResetArm=Date.now()+4000;setTimeout(()=>{if(HMV==='profile')hmRender();},4100);}hmRender();return;}
+  if(t.hasAttribute('data-hreset')){if(hmResetArm>Date.now()){hmResetArm=0;const s=stEmpty();{const o=stGet();s.gids=o.gids;s.ach=o.ach;}stPut(s);}else{hmResetArm=Date.now()+4000;setTimeout(()=>{if(HMV==='profile')hmRender();},4100);}hmRender();return;}
 }
 function hmBoot(){
   const h=hmEl();h.addEventListener('click',hmClick);
@@ -4189,27 +4496,33 @@ function hmBoot(){
   }else fin();
 }
 
+/* çevrimiçi kimlik: Google hesabı ya da anonim Firebase oturumu. Konsolda anonim giriş kapalıysa eski yerel kimliğe dönülür
+   (odalar yine çalışır; açık odalar ve sıralama gizli kalır). Odadayken kimlik değişmez. */
+async function authME(){
+  if(!AUTHF)return null;
+  const u=await Promise.race([new Promise(ok=>{const off=AUTHF.onAuthStateChanged(x=>{setTimeout(()=>off(),0);ok(x);});}),new Promise(ok=>setTimeout(()=>ok(undefined),6000))]);
+  if(u)return u.uid;if(u===undefined)return null;
+  try{const c=await Promise.race([AUTHF.signInAnonymously(),new Promise((_,no)=>setTimeout(()=>no('t'),6000))]);return c.user.uid;}catch(e){return null;}
+}
+function localME(){let v=LS.get('ar-uid');if(!v){v='u'+rid()+rid();LS.set('ar-uid',v);}return v;}
 hmBoot();
 (async()=>{
   try{
     const cfg=window.FIREBASE_CONFIG;
     if(cfg&&cfg.apiKey&&cfg.databaseURL&&!/BURAYA/.test(cfg.apiKey)&&window.firebase){
-      NET=fbNet();NET.kind='fb';canWrite=true;
-      ME=LS.get('ar-uid');if(!ME){ME='u'+rid()+rid();LS.set('ar-uid',ME);}
-      netReady=true;if(showSetup.redraw)showSetup.redraw();return;
+      const net=fbNet();net.kind='fb';const uid=await authME();
+      FBA=!!uid;ME=uid||localME();NET=net;canWrite=true;
+      if(AUTHF)AUTHF.onAuthStateChanged(u=>{
+        if(MODE==='online')return;
+        if(u){FBA=true;ME=u.uid;eloLoad();}
+        else if(FBA){FBA=false;ME=localME();AUTHF.signInAnonymously().catch(()=>{});}
+      });
+      eloLoad();sweepRooms();
     }
-    const use=window.claude&&window.claude.use?window.claude.use.bind(window.claude):null;
-    if(use){
-      [DB,USER]=await Promise.all([use('db'),use('user')]);
-      if(USER){
-        const me=await USER.me();ME=me.id;if(!MYNAME&&me.name)MYNAME=me.name.split(' ')[0];
-        const w=await USER.can('data.write');canWrite=w===null?null:w;
-      }
-    }
-  }catch(e){DB=null;NET=null;}
-  if(DB&&ME&&!NET){NET=claudeNet();NET.kind='claude';}
+  }catch(e){NET=null;}
   netReady=true;
   if(showSetup.redraw)showSetup.redraw();
+  if(HOME.on&&HMV==='board')lbLoad();
 })();
 }
 if(HEADLESS&&typeof module!=='undefined')module.exports={newGame,get S(){return S;},R,TICKETS,C,CITY,useMap,MAPS,ADJ};
