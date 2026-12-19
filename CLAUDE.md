@@ -16,8 +16,10 @@ Ticket to Ride mantığında, tarayıcıda oynanan demiryolu oyunu. Botlara kar�
 | `manifest.json`, `icons/` | PWA |
 | `docs/` | Tasarım notları ve bot test sonuçları (haritalar, arayüz, çevrimiçi kurulum, menü) |
 | `tools/check.mjs` | Sözdizimi ve tutarlılık kontrolü |
+| `tools/sim.mjs` | Bot simülasyonu: `node tools/sim.mjs 150 eu expert,hard,hard,hard` |
+| `database.rules.json` | Firebase güvenlik kuralları (kaynak burada, konsola Ali yapıştırır) |
 
-`.vercelignore` `docs/`, `tools/`, `CLAUDE.md`'yi yayından hariç tutar.
+`.vercelignore` `docs/`, `tools/`, `CLAUDE.md`, `database.rules.json` dosyalarını yayından hariç tutar.
 
 ## index.html'de yön bulma
 
@@ -32,7 +34,8 @@ Dosya büyük; tamamını okuma. Satır numaraları kayar, `Grep` ile aşağıda
 - `function useMap`: seçili haritanın ağını kurar.
 - `/* hamleler */`, `/* bilgisayar oyuncu */` (`botTurn`), `/* sıradaki işi kim yapacak */`
 - `var GEO_M=`, `LAND_D_WD`, `BORDER_D_WD`, `RIVER_D_WD`, `LAKE_D_WD` (satır ~2666–2670): tek satırlık dev SVG yol verisi (~500 KB). Bu satırları okuma ya da elle düzenleme; `Grep` çıktısı bunlara takılırsa `-o` ile kısa parça al.
-- `/* Ağ katmanı …*/`: claude.ai önizlemesinde Claude depolaması, sitede Firebase Realtime Database.
+- `/* Ağ katmanı …*/`: Firebase Realtime Database (`fbNet`). Başkasından gelen veri `safeNet` ile temizlenir. Kimlik `authME`: Google ya da anonim Firebase oturumu; anonim giriş kapalıysa `localME`.
+- `OPT0`/`normOpts` (özel kurallar, `S.opts`), `/* tur süresi */`, `REPLAY` (tekrar izleme, `S.hist`), `ACHS` (rozetler), `rateGame` (sıralama), `lobbySync` (açık odalar).
 - `/* davet bağlantısı: ?oda=ABCD */`, `/* ana ekrana ekleme (PWA) */`, `/* hesap */`, `/* istatistik */`, `/* Google girişi */`
 
 ## Değişiklik yaparken
@@ -41,7 +44,7 @@ Dosya büyük; tamamını okuma. Satır numaraları kayar, `Grep` ile aşağıda
 - Değişiklikten sonra `node tools/check.mjs` çalıştır.
 - Oyun verisini (hat uzunlukları, vagon sayıları, bilet puanları) değiştirmek bot dengesini bozar; `docs/` altındaki test tablolarına bak, değiştirmeden önce Ali'ye sor.
 - Hat çizerken kesişen hat ya da şehrin üstünden geçen hat olmamalı.
-- Çevrimiçi kurallar: Firebase'de yalnız `games/<4 büyük harf>` ve (istatistik için eklendiyse) `users/<uid>` açık. Yeni veri yolu gerekiyorsa kural değişikliği Firebase konsolunda Ali tarafından yapılır.
+- Çevrimiçi kurallar: `database.rules.json`. Yollar `games`, `lobbies`, `lb`, `users`. Yeni veri yolu ya da alan gerekiyorsa dosyayı güncelle; konsola Ali yapıştırır (`docs/cevrimici-kurulum.md`).
 - Arayüz dört boyutta denenir: masaüstü 1440×900, telefon yatay 844×390, telefon dikey 390×844, tablet dikey 820×1180.
 - Yerelde çalıştırma: `python3 -m http.server 8000` (service worker http(s) ister; `file://` ile Firebase ve PWA kapalı kalır).
 - `main`'e doğrudan push canlıya çıkar. Büyük değişiklikleri dalda yap, Vercel'in önizleme adresinde dene.
